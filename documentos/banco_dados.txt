@@ -1,0 +1,9 @@
+Um banco de dados é um conjunto organizado de informações armazenadas de forma persistente, permitindo que aplicações consultem, insiram, atualizem e removam dados de maneira eficiente e confiável. Os sistemas gerenciadores de banco de dados, conhecidos como SGBD, oferecem mecanismos para garantir integridade, segurança e desempenho no acesso às informações.
+
+Bancos de dados relacionais organizam a informação em tabelas compostas por linhas e colunas, utilizando chaves primárias e estrangeiras para representar relacionamentos entre entidades. A linguagem SQL é utilizada para consultar e manipular esses dados, sendo fundamental o entendimento de operações como seleção, junção, agrupamento e ordenação de registros.
+
+Índices são estruturas amplamente utilizadas em bancos de dados para acelerar consultas. Assim como um índice invertido em um mecanismo de busca de textos relaciona palavras a documentos, um índice de banco de dados relaciona valores de uma coluna às linhas correspondentes da tabela, evitando a necessidade de percorrer todos os registros a cada consulta. Estruturas como árvores B e tabelas hash são comumente empregadas na implementação desses índices.
+
+Bancos de dados não relacionais, ou NoSQL, surgiram para atender cenários em que o modelo relacional tradicional apresenta limitações, como grandes volumes de dados não estruturados, alta necessidade de escalabilidade horizontal ou esquemas de dados muito flexíveis. Exemplos incluem bancos orientados a documentos, bancos de grafos e bancos baseados em pares chave-valor, estes últimos utilizando internamente estruturas muito semelhantes a tabelas hash.
+
+A escolha entre diferentes estratégias de indexação, assim como a escolha entre uma Trie, uma tabela hash ou uma árvore balanceada, depende do tipo de consulta que será realizada com maior frequência, do volume de dados envolvido e das restrições de tempo de resposta exigidas pela aplicação.

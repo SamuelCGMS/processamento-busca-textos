@@ -1,0 +1,9 @@
+Engenharia de software é a disciplina responsável por aplicar princípios de engenharia ao desenvolvimento, manutenção e evolução de sistemas de software, abrangendo desde o levantamento de requisitos até o projeto, a implementação, os testes e a entrega da solução final ao usuário.
+
+A modularização é um princípio fundamental na engenharia de software, incentivando a divisão de um sistema em componentes menores, com responsabilidades bem definidas e baixo acoplamento entre si. Um projeto organizado em módulos, como arquivos separados para estruturas de dados, pré-processamento e lógica de indexação, facilita a manutenção, os testes e o reaproveitamento de código em diferentes partes da aplicação.
+
+Testes de software são essenciais para garantir a qualidade de um sistema. Testes unitários verificam o comportamento isolado de funções e métodos, enquanto testes de integração avaliam a interação correta entre diferentes módulos, como a comunicação entre a Trie, o índice invertido e a etapa de pré-processamento textual em um mini mecanismo de busca.
+
+A escolha de estruturas de dados adequadas é uma decisão de projeto que impacta diretamente o desempenho e a escalabilidade de um sistema de software. Utilizar uma Trie para operações de prefixo, uma tabela hash para consultas por chave exata e um índice invertido para relacionar termos a documentos são exemplos de decisões arquiteturais que equilibram simplicidade de implementação e eficiência computacional.
+
+Documentação técnica, como relatórios de projeto e arquivos README, também compõe boas práticas de engenharia de software, pois permite que outras pessoas compreendam as decisões tomadas, executem o sistema corretamente e contribuam com futuras melhorias no código.

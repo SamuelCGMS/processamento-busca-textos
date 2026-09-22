@@ -1,0 +1,9 @@
+Redes de computadores permitem a comunicação e o compartilhamento de recursos entre dispositivos distribuídos geograficamente. O modelo em camadas, como o modelo OSI ou a pilha TCP/IP, organiza as responsabilidades de comunicação em níveis distintos, desde o meio físico de transmissão até os protocolos de aplicação utilizados por programas do usuário final.
+
+O protocolo TCP garante a entrega confiável e ordenada de pacotes de dados entre origem e destino, utilizando mecanismos de controle de fluxo, controle de congestionamento e retransmissão em caso de perda de pacotes. Já o protocolo UDP prioriza velocidade em detrimento de garantias de entrega, sendo utilizado em aplicações como transmissão de vídeo em tempo real e jogos online.
+
+Roteadores utilizam tabelas de roteamento para decidir o melhor caminho que um pacote deve seguir até seu destino final. Essas tabelas podem ser vistas, de forma simplificada, como estruturas de indexação semelhantes a um índice invertido, pois relacionam um destino a um conjunto de rotas ou interfaces possíveis, permitindo decisões rápidas de encaminhamento sem a necessidade de recalcular o caminho a cada pacote.
+
+A segurança em redes envolve conceitos como firewalls, criptografia de dados em trânsito e sistemas de detecção de intrusão. Esses mecanismos frequentemente utilizam estruturas de busca eficientes, como tabelas hash e árvores de decisão, para identificar rapidamente padrões suspeitos em grandes volumes de tráfego de rede.
+
+O crescimento da internet das coisas trouxe um aumento expressivo na quantidade de dispositivos conectados, exigindo protocolos mais leves e eficientes, além de algoritmos de processamento distribuído capazes de lidar com grandes volumes de dados gerados continuamente por sensores e demais dispositivos conectados à rede.
