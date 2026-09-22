@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas de palavras · Processamento de textos</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#inicio" aria-label="Atlas de palavras, voltar ao início"><span class="brand-mark" aria-hidden="true">a<span>·</span></span><span>ATLAS DE PALAVRAS</span></a>
+      <nav aria-label="Navegação principal"><a href="#autocomplete">Autocomplete</a><a href="#documentos">Busca nos documentos</a></nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="intro page-width" aria-labelledby="titulo">
+      <p class="eyebrow">Processamento e busca de textos <span class="eyebrow-line"></span> Trabalho prático A1</p>
+      <h1 id="titulo">Da palavra ao <em>documento.</em></h1>
+      <p class="intro-copy">Experimente a Trie de autocomplete e descubra onde cada termo aparece nos textos. As duas buscas usam as estruturas Python do trabalho.</p>
+      <div class="intro-links"><a href="#autocomplete">Explorar autocomplete <span aria-hidden="true">↗</span></a><a href="#documentos">Buscar nos documentos <span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <section id="autocomplete" class="workspace page-width" aria-labelledby="titulo-auto">
+      <div class="section-heading"><div><p class="eyebrow">Parte I · Trie</p><h2 id="titulo-auto">Autocomplete</h2><p>Cadastre uma palavra, confira se ela existe ou percorra as sugestões de um prefixo.</p></div><div class="section-count"><strong id="auto-count">—</strong><span>palavras cadastradas</span></div></div>
+      <div class="work-grid">
+        <div class="controls-panel">
+          <div class="panel-top"><span>01 / Consultar</span><span>Trie de palavras</span></div>
+          <form id="auto-form" class="query-form">
+            <label for="auto-input">Qual palavra você procura?</label>
+            <div class="input-row"><input id="auto-input" name="termo" type="text" autocomplete="off" spellcheck="false" placeholder="Ex.: comp" required><button type="submit">Buscar <span aria-hidden="true">→</span></button></div>
+            <fieldset class="mode-switch"><legend>Tipo de busca</legend><label><input type="radio" name="modo" value="prefixo" checked><span>Por prefixo</span></label><label><input type="radio" name="modo" value="palavra"><span>Palavra exata</span></label></fieldset>
+          </form>
+          <div class="panel-divider"></div>
+          <form id="insert-form" class="insert-form"><label for="insert-input">Adicionar à Trie</label><p>A nova palavra fica disponível nesta execução.</p><div class="input-row input-row-secondary"><input id="insert-input" type="text" autocomplete="off" spellcheck="false" placeholder="Digite uma palavra" required><button type="submit">Inserir <span aria-hidden="true">+</span></button></div><p class="form-message" id="insert-message" role="status" aria-live="polite"></p></form>
+        </div>
+        <div class="results-panel" id="auto-results" aria-live="polite" aria-atomic="true"><div class="result-empty"><span class="result-symbol" aria-hidden="true">Aa</span><h3>Comece por um prefixo</h3><p>Digite “comp” para ver as palavras cadastradas que começam assim.</p></div></div>
+      </div>
+    </section>
+
+    <section id="documentos" class="workspace page-width document-section" aria-labelledby="titulo-docs">
+      <div class="section-heading"><div><p class="eyebrow">Parte II · Trie + índice invertido</p><h2 id="titulo-docs">Busca nos documentos</h2><p>Encontre arquivos por uma palavra ou explore todos os termos de um prefixo.</p></div><div class="section-count"><strong id="doc-count">—</strong><span>documentos processados</span></div></div>
+      <div class="work-grid">
+        <div class="controls-panel"><div class="panel-top"><span>02 / Consultar</span><span>Vocabulário indexado</span></div><form id="doc-form" class="query-form"><label for="doc-input">O que você quer encontrar?</label><div class="input-row"><input id="doc-input" name="termo" type="text" autocomplete="off" spellcheck="false" placeholder="Ex.: dados" required><button type="submit">Buscar <span aria-hidden="true">→</span></button></div><fieldset class="mode-switch"><legend>Tipo de busca</legend><label><input type="radio" name="modo" value="palavra" checked><span>Palavra exata</span></label><label><input type="radio" name="modo" value="prefixo"><span>Por prefixo</span></label></fieldset></form><p class="method-note">Por prefixo, a Trie encontra os termos; o índice invertido indica os arquivos de cada termo.</p></div>
+        <div class="results-panel" id="doc-results" aria-live="polite" aria-atomic="true"><div class="result-empty"><span class="result-symbol" aria-hidden="true">↗</span><h3>Os resultados aparecem aqui</h3><p>Pesquise “dados” ou escolha a busca por prefixo para explorar o vocabulário.</p></div></div>
+      </div>
+
+      <div class="data-grid"><div class="data-panel"><div class="data-title"><p class="eyebrow">Coleção</p><h3>Documentos processados</h3></div><ul id="document-list" class="document-list"><li>Carregando documentos…</li></ul></div><div class="data-panel stats-panel"><div class="data-title"><p class="eyebrow">Medições</p><h3>Estatísticas da indexação</h3></div><dl class="stats-list"><div><dt>Total de palavras após tokenização</dt><dd id="stat-words">—</dd></div><div><dt>Termos distintos no vocabulário</dt><dd id="stat-terms">—</dd></div><div><dt>Palavras na Trie dos documentos</dt><dd id="stat-trie-words">—</dd></div><div><dt>Construção da Trie</dt><dd id="stat-trie-time">—</dd></div><div><dt>Construção do índice invertido</dt><dd id="stat-index-time">—</dd></div></dl><p class="stats-note">Os tempos de cada consulta aparecem junto ao resultado. O total de palavras é contado antes da remoção de stopwords.</p></div></div>
+    </section>
+  </main>
+  <footer class="footer page-width"><span>Atlas de palavras</span><span>Interface local para o trabalho prático A1</span></footer>
+</body>
+</html>
