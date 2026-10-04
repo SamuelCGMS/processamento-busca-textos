@@ -14,6 +14,7 @@ from trie import Trie
 
 
 def listar_arquivos_txt(pasta: str) -> List[str]:
+    # Procuramos os TXT na pasta para incluir novos textos sem mudar o código.
     padrao = os.path.join(pasta, "*.txt")
     return sorted(glob.glob(padrao))
 
@@ -33,6 +34,7 @@ def processar_documentos(
     if not arquivos:
         raise FileNotFoundError(f"Nenhum arquivo .txt encontrado em: {pasta_documentos}")
 
+    # O dict usa Hash para ligar cada termo ao conjunto de arquivos em que aparece.
     indice_invertido: Dict[str, Set[str]] = {}
     total_palavras = 0
     tempo_construcao_indice = 0.0
@@ -56,6 +58,7 @@ def processar_documentos(
             indice_invertido[token].add(nome_arquivo)
         tempo_construcao_indice += time.perf_counter() - inicio_indice
 
+    # As chaves do índice já são as palavras distintas que formam o vocabulário.
     vocabulario = set(indice_invertido)
     return arquivos, indice_invertido, vocabulario, total_palavras, tempo_construcao_indice
 

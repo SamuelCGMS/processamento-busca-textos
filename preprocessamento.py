@@ -5,6 +5,7 @@ from typing import List, Set
 
 def carregar_stopwords(caminho: str = "stopwords.txt") -> Set[str]:
     """Lê uma stopword por linha e ignora as linhas vazias."""
+    # O conjunto permite verificar as stopwords sem percorrer a lista toda.
     with open(caminho, "r", encoding="utf-8") as arquivo:
         return {linha.strip().lower() for linha in arquivo if linha.strip()}
 
@@ -19,6 +20,7 @@ def tokenizar(texto: str) -> List[str]:
         if caractere.isalpha() or caractere.isspace():
             caracteres.append(caractere)
         else:
+            # O espaço evita juntar palavras: "dados/redes" vira "dados redes".
             caracteres.append(" ")
 
     sem_simbolos = "".join(caracteres)

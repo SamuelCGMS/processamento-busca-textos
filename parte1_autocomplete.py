@@ -4,11 +4,13 @@ from pathlib import Path
 
 from trie import Trie
 
+# Partimos da pasta deste arquivo para encontrar o TXT mesmo abrindo de outra pasta.
 CAMINHO_PALAVRAS = Path(__file__).resolve().parent / "palavras_iniciais.txt"
 
 
 def montar_trie_inicial() -> Trie:
     trie = Trie()
+    # Lemos a lista só ao iniciar; depois, as consultas são feitas na Trie.
     with CAMINHO_PALAVRAS.open(encoding="utf-8") as arquivo:
         for linha in arquivo:
             palavra = linha.strip().lower()
@@ -52,6 +54,7 @@ def opcao_inserir_palavra(trie: Trie) -> None:
     if not palavra:
         print("Palavra vazia não pode ser inserida.")
         return
+    # A nova palavra fica nesta execução. Ela não é gravada no TXT.
     trie.inserir(palavra)
     print(f'Palavra "{palavra}" inserida com sucesso.')
 
@@ -59,6 +62,7 @@ def opcao_inserir_palavra(trie: Trie) -> None:
 def main() -> None:
     trie = montar_trie_inicial()
 
+    # Mantemos a mesma Trie para usar as palavras cadastradas nas próximas consultas.
     while True:
         exibir_cabecalho(trie)
         opcao = input("Escolha uma opção: ").strip()

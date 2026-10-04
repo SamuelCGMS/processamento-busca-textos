@@ -31,6 +31,7 @@ class SistemaDeBusca:
         self.tempo_construcao_trie: float = 0.0
 
     def inicializar(self) -> None:
+        # Primeiro processamos os textos e montamos o índice, de onde vem o vocabulário.
         (
             self.arquivos,
             self.indice_invertido,
@@ -39,6 +40,7 @@ class SistemaDeBusca:
             self.tempo_construcao_indice,
         ) = processar_documentos(PASTA_DOCUMENTOS, CAMINHO_STOPWORDS)
 
+        # A Trie recebe esse vocabulário, e medimos sua construção separadamente.
         inicio_trie = time.perf_counter()
         self.trie = construir_trie_com_vocabulario(self.vocabulario)
         self.tempo_construcao_trie = time.perf_counter() - inicio_trie
@@ -60,6 +62,7 @@ def exibir_cabecalho(sistema: SistemaDeBusca) -> None:
 
 def opcao_buscar_palavra(sistema: SistemaDeBusca) -> None:
     palavra = input("Digite a palavra: ").strip()
+    # Medimos só a consulta, sem incluir a digitação nem a impressão do resultado.
     inicio = time.perf_counter()
     arquivos = consultar_palavra_exata(sistema.indice_invertido, palavra)
     duracao = time.perf_counter() - inicio
@@ -75,6 +78,7 @@ def opcao_buscar_palavra(sistema: SistemaDeBusca) -> None:
 
 def opcao_buscar_prefixo(sistema: SistemaDeBusca) -> None:
     prefixo = input("Digite o prefixo: ").strip()
+    # A consulta encontra os termos na Trie e pega os arquivos de cada um no índice.
     inicio = time.perf_counter()
     resultado = consultar_por_prefixo(sistema.trie, sistema.indice_invertido, prefixo)
     duracao = time.perf_counter() - inicio
@@ -117,6 +121,7 @@ def main() -> None:
         return
     print("Processamento concluído!\n")
 
+    # Reaproveitamos as estruturas carregadas enquanto o usuário faz novas consultas.
     while True:
         exibir_cabecalho(sistema)
         opcao = input("Escolha uma opção: ").strip()

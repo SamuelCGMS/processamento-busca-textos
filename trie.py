@@ -27,10 +27,12 @@ class Trie:
             return
         no = self.raiz
         for caractere in palavra:
+            # Se este trecho já existe, aproveitamos os nós do prefixo compartilhado.
             if caractere not in no.filhos:
                 no.filhos[caractere] = NoTrie()
             no = no.filhos[caractere]
         if not no.fim_de_palavra:
+            # Essa marca distingue uma palavra completa de um trecho, como "comp".
             no.fim_de_palavra = True
             self._total_palavras += 1
 
@@ -63,6 +65,7 @@ class Trie:
         """Percorre o nó e seus filhos, guardando só caminhos que formam palavras."""
         if no.fim_de_palavra:
             resultados.append(prefixo_atual)
+        # A recursão percorre cada ramo em profundidade (DFS), juntando suas letras.
         for caractere, filho in no.filhos.items():
             self._coletar_palavras(filho, prefixo_atual + caractere, resultados)
 
