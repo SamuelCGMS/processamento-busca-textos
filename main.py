@@ -59,7 +59,7 @@ def exibir_cabecalho(sistema: SistemaDeBusca) -> None:
 
 
 def opcao_buscar_palavra(sistema: SistemaDeBusca) -> None:
-    palavra = input("Digite a palavra: ").strip().lower()
+    palavra = input("Digite a palavra: ").strip()
     inicio = time.perf_counter()
     arquivos = consultar_palavra_exata(sistema.indice_invertido, palavra)
     duracao = time.perf_counter() - inicio
@@ -69,12 +69,12 @@ def opcao_buscar_palavra(sistema: SistemaDeBusca) -> None:
         for nome in arquivos:
             print(f"  - {nome}")
     else:
-        print(f'A palavra "{palavra}" não foi encontrada em nenhum documento.')
+        print(f'A palavra "{palavra.lower()}" não foi encontrada em nenhum documento.')
     print(f"(tempo da consulta: {duracao * 1000:.4f} ms)")
 
 
 def opcao_buscar_prefixo(sistema: SistemaDeBusca) -> None:
-    prefixo = input("Digite o prefixo: ").strip().lower()
+    prefixo = input("Digite o prefixo: ").strip()
     inicio = time.perf_counter()
     resultado = consultar_por_prefixo(sistema.trie, sistema.indice_invertido, prefixo)
     duracao = time.perf_counter() - inicio

@@ -6,9 +6,6 @@ from typing import Dict, List, Optional
 class NoTrie:
     """Guarda os próximos caracteres e indica se uma palavra termina neste nó."""
 
-    # Como a Trie pode ter muitos nós, __slots__ reduz a memória usada por cada um.
-    __slots__ = ("filhos", "fim_de_palavra")
-
     def __init__(self) -> None:
         self.filhos: Dict[str, "NoTrie"] = {}
         self.fim_de_palavra: bool = False

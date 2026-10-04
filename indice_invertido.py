@@ -87,5 +87,5 @@ def consultar_por_prefixo(
     palavras_encontradas = trie.buscar_prefixo(prefixo.lower())
     resultado: Dict[str, List[str]] = {}
     for palavra in palavras_encontradas:
-        resultado[palavra] = sorted(indice_invertido.get(palavra, set()))
+        resultado[palavra] = consultar_palavra_exata(indice_invertido, palavra)
     return resultado

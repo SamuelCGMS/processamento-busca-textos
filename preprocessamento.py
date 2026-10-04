@@ -14,10 +14,14 @@ def tokenizar(texto: str) -> List[str]:
 
     Pontuação, números e outros símbolos viram espaços.
     """
-    sem_simbolos = "".join(
-        caractere if caractere.isalpha() or caractere.isspace() else " "
-        for caractere in texto.lower()
-    )
+    caracteres = []
+    for caractere in texto.lower():
+        if caractere.isalpha() or caractere.isspace():
+            caracteres.append(caractere)
+        else:
+            caracteres.append(" ")
+
+    sem_simbolos = "".join(caracteres)
     return sem_simbolos.split()
 
 
