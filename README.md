@@ -1,101 +1,126 @@
 # Trabalho Prático A1 — Processamento e Busca de Textos
 
-O projeto tem dois programas. O primeiro cadastra palavras em uma Trie e
-permite buscá-las pelo nome ou pelo começo. O segundo lê os documentos
-`.txt`, remove as stopwords e monta um índice que liga cada palavra
-restante aos arquivos em que ela aparece. Para buscar por prefixo, cria
-outra Trie com a mesma implementação usada no primeiro programa.
+Neste trabalho, implementamos uma Trie para cadastrar e consultar palavras.
+Depois, reutilizamos essa estrutura na busca em documentos, junto de um
+índice invertido que relaciona cada palavra aos arquivos em que ela aparece.
 
-## Requisitos
-
-- Python 3.8 ou superior. Não são necessárias bibliotecas externas.
-  A Trie e o índice invertido são próprios; a interface opcional usa apenas
-  módulos da biblioteca padrão.
-
-## Estrutura do projeto
-
-```
-faculdadeproj/
-├── documentos/                 # arquivos .txt usados no trabalho
-│   ├── algoritmos.txt
-│   ├── banco_dados.txt
-│   ├── engenharia_software.txt
-│   ├── inteligencia_artificial.txt
-│   └── redes.txt
-├── trie.py                     # estrutura Trie (implementação própria)
-├── preprocessamento.py         # pré-processamento textual
-├── indice_invertido.py         # vocabulário, índice invertido e integração com a Trie
-├── stopwords.txt               # lista de stopwords em português
-├── parte1_autocomplete.py      # menu de cadastro e busca na Trie
-├── main.py                     # menu de busca nos documentos
-├── README.md
-└── RELATORIO.md                # relatório técnico
-```
+O [relatório em PDF](Relatorio_A1.pdf) apresenta a solução, os resultados e
+a análise de complexidade.
 
 ## Como executar
 
-### Interface opcional no navegador
+É necessário ter **Python 3.8 ou superior**. Os programas usam a biblioteca
+padrão do Python, sem instalação de pacotes adicionais.
 
-```bash
-python servidor.py
-```
+Depois de extrair o ZIP, abra um terminal na pasta `processamento-busca-textos`,
+onde estão este README e os arquivos Python. No Windows, você também pode
+usar `py` no lugar de `python`, se o inicializador estiver instalado.
 
-Abra `http://127.0.0.1:8000` no navegador. A interface usa as mesmas
-estruturas Python dos menus abaixo e processa automaticamente os arquivos
-`.txt` da pasta `documentos/` ao iniciar. Novos arquivos são incluídos na
-próxima execução do servidor. As palavras inseridas no autocomplete ficam
-disponíveis até o servidor ser encerrado. Use `Ctrl+C` para parar.
-
-### Parte I — Autocomplete com Trie
+### Parte I — Cadastro de palavras
 
 ```bash
 python parte1_autocomplete.py
 ```
 
-Um menu interativo permite buscar uma palavra completa, buscar por
-prefixo e inserir novas palavras na Trie, até que o usuário escolha
-encerrar o programa.
+O menu permite inserir palavras, verificar se uma palavra existe e listar
+as palavras que começam com um prefixo. Você pode repetir as consultas até
+escolher sair.
 
-### Parte II — Mini mecanismo de busca
+### Parte II — Busca nos documentos
 
 ```bash
 python main.py
 ```
 
-Ao iniciar, o programa lê automaticamente **todos** os arquivos `.txt`
-presentes na pasta `documentos/`, realiza o pré-processamento, constrói o
-vocabulário, a Trie e o índice invertido, e então exibe um menu para:
+O programa lê os arquivos da pasta `documentos/` e abre um menu para buscar
+por palavra exata ou prefixo, listar os documentos e consultar as estatísticas.
+O tempo de cada busca aparece junto ao resultado.
 
-1. Buscar uma palavra exata (consulta direta ao índice invertido).
-2. Buscar por prefixo (usa a Trie e depois consulta o índice invertido
-   para cada palavra encontrada).
-3. Listar os documentos processados.
-4. Exibir estatísticas (documentos processados, total de palavras,
-   termos distintos, palavras na Trie, tempo de construção da Trie e do
-   índice invertido).
-5. Sair.
+### Interface web
 
-O total de palavras mostrado nas estatísticas é contado logo após a
-tokenização, antes da remoção das stopwords. O tempo de construção do índice
-mede apenas a inclusão dos termos e arquivos no índice, sem leitura ou
-pré-processamento.
+```bash
+python servidor.py
+```
 
-As buscas consideram as palavras que ficaram no índice depois da remoção
-das stopwords.
+Mantenha o terminal aberto e acesse **http://127.0.0.1:8000** no navegador.
+Para encerrar o servidor, pressione `Ctrl+C` no terminal.
 
-O tempo de cada consulta (busca por palavra e por prefixo) também é
-exibido, em milissegundos, logo após o resultado.
+As abas **Autocomplete / Prefixo** e **Palavra Exata** consultam os documentos.
+A aba **Palavras cadastradas** consulta a Trie da Parte I, e o botão
+**Inserir Palavra** adiciona palavras a ela. O rodapé mostra as estatísticas
+da parte selecionada.
 
-### Adicionando novos documentos
+O visual da web carrega estilos, fontes e ícones pela internet. Os menus
+de terminal funcionam sem internet, e todas as buscas são feitas pelo Python
+localmente.
 
-Basta colocar novos arquivos `.txt` dentro da pasta `documentos/`. Nenhum
-nome de arquivo está fixado no código — na próxima execução de `main.py`
-todos os arquivos presentes na pasta serão processados automaticamente.
+## Arquivos principais
 
-## Observações
+```text
+processamento-busca-textos/
+├── documentos/             # textos usados nas buscas
+├── web/                    # HTML, CSS e JavaScript da interface
+├── trie.py                 # implementação da Trie
+├── preprocessamento.py     # separação das palavras e remoção de stopwords
+├── indice_invertido.py     # índice e consultas nos documentos
+├── parte1_autocomplete.py  # menu da Parte I
+├── main.py                 # menu da Parte II
+├── servidor.py             # servidor local da interface
+├── palavras_iniciais.txt   # palavras iniciais da Parte I
+├── stopwords.txt           # palavras removidas no pré-processamento
+├── README.md
+└── Relatorio_A1.pdf
+```
 
-- A Trie foi implementada neste projeto. Nenhuma biblioteca pronta de Trie,
-  índice invertido ou mecanismo de busca foi usada.
-- Os itens opcionais do enunciado (stemming/lematização e busca por
-  sequência de caracteres com KMP) não foram implementados, conforme
-  permitido pelo enunciado.
+## Como as buscas funcionam
+
+Na Parte I, as palavras do TXT e as inseridas durante a execução entram na Trie:
+
+```mermaid
+flowchart LR
+    A["Palavras iniciais e novas palavras"] --> B["Trie do cadastro"]
+    B --> C["Busca exata ou por prefixo"]
+```
+
+Na Parte II, os textos passam por tokenização e remoção de stopwords.
+As palavras restantes formam o índice invertido e o vocabulário da Trie:
+
+```mermaid
+flowchart TD
+    A["Prefixo"] --> B["Trie do vocabulário"]
+    B --> C["Termos encontrados"]
+    C --> D["Índice invertido (dict)"]
+    E["Palavra exata"] --> D
+    D --> F["Documentos correspondentes"]
+```
+
+As duas partes usam a mesma classe Trie, mas guardam conjuntos de palavras
+separados. Inserir uma palavra no cadastro não modifica os documentos.
+
+## Base e exemplos de consulta
+
+A base tem **12 documentos**, com **9.079 palavras após a tokenização**,
+**5.798 após remover as stopwords** e **1.747 termos distintos**. A Trie dos
+documentos armazena esses 1.747 termos. O cadastro da Parte I começa com
+**104 palavras**.
+
+Algumas consultas para experimentar:
+
+- No cadastro, busque o prefixo `comp` ou a palavra exata `computador`.
+- Nos documentos, `algoritmos` retorna seis arquivos na busca exata;
+  o prefixo `comput` retorna quatro termos e os documentos correspondentes.
+- `zzzzinexistente` permite conferir o resultado de uma busca sem correspondência.
+
+O total de palavras é contado antes de remover as stopwords. Os tempos de
+construção e consulta variam entre execuções; uma medição isolada não comprova
+a complexidade dos algoritmos.
+
+## Alterando os dados
+
+- Para mudar o cadastro inicial, edite `palavras_iniciais.txt`, mantendo uma
+  palavra por linha, e execute o programa novamente.
+- Para ampliar os documentos, coloque novos arquivos `.txt` em `documentos/`.
+  Todos os arquivos dessa pasta são processados na próxima execução.
+
+Reinicie o servidor para carregar alterações nos arquivos. As palavras
+inseridas pelo menu ou pela web ficam apenas na sessão em que foram cadastradas.

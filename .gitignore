@@ -1,3 +1,6 @@
 __pycache__/
 *.py[cod]
 
+# A entrega utiliza o PDF; a versão editável permanece local.
+Relatorio_A1_Processamento_e_Busca_de_Textos.docx
+
