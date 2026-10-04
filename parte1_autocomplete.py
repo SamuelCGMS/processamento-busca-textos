@@ -1,26 +1,19 @@
 """Menu para inserir palavras e consultar a Trie por palavra ou prefixo."""
 
+from pathlib import Path
+
 from trie import Trie
 
-PALAVRAS_INICIAIS = [
-    "computador",
-    "computação",
-    "computacional",
-    "compilador",
-    "complexidade",
-    "programação",
-    "processador",
-    "processamento",
-    "programa",
-    "programador",
-    "programar",
-]
+CAMINHO_PALAVRAS = Path(__file__).resolve().parent / "palavras_iniciais.txt"
 
 
 def montar_trie_inicial() -> Trie:
     trie = Trie()
-    for palavra in PALAVRAS_INICIAIS:
-        trie.inserir(palavra)
+    with CAMINHO_PALAVRAS.open(encoding="utf-8") as arquivo:
+        for linha in arquivo:
+            palavra = linha.strip().lower()
+            if palavra:
+                trie.inserir(palavra)
     return trie
 
 
