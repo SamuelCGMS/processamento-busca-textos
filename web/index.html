@@ -56,6 +56,7 @@
         <h1 class="text-[28px] sm:text-3xl font-semibold leading-tight tracking-tight text-slate-900">Busca Rápida de Textos</h1>
         <p class="text-base text-slate-500 font-normal">Pesquisa instantânea em memória com árvore Trie e índice invertido</p>
       </div>
+      <!-- As duas primeiras abas consultam documentos; a terceira consulta o cadastro. -->
       <div class="mode-tabs inline-flex p-1 bg-slate-100/90 border border-slate-200/60 rounded-xl text-xs font-medium text-slate-600" role="tablist" aria-label="Tipo de consulta">
         <button class="tab-pill" id="modeTrie" role="tab" aria-selected="true" aria-controls="searchPanel" data-view="prefixo" type="button">
           <span>Autocomplete / Prefixo</span>
@@ -111,6 +112,7 @@
     <noscript><p class="mt-6 text-sm text-slate-700">Ative o JavaScript no navegador para consultar os documentos e as palavras cadastradas.</p></noscript>
   </main>
 
+  <!-- O servidor fornece os valores que o JavaScript mostra no rodapé. -->
   <footer class="w-full py-4 border-t border-slate-200/60 bg-white/50 text-xs text-slate-400 font-sans text-center px-4" aria-label="Estatísticas">
     <div class="statistics-row" id="documentStats">
       <span>
@@ -186,6 +188,7 @@
     <p class="stats-tooltip-description" id="tooltipDescription"></p>
   </div>
 
+  <!-- A palavra cadastrada aqui fica na Trie da Parte I durante esta execução. -->
   <dialog class="insert-dialog rounded-2xl border border-slate-200 bg-white p-6 shadow-xl text-slate-800" id="insertDialog" aria-labelledby="insertTitle" aria-describedby="insertDescription">
     <div class="flex items-center justify-between gap-4 mb-2">
       <h2 class="text-base font-semibold text-slate-900" id="insertTitle">Inserir Palavra</h2>

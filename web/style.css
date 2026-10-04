@@ -1,4 +1,5 @@
 /* Complementos ao visual fornecido em tela-nova/nova-tela.html. */
+/* Esta regra mantém os blocos ocultos mesmo com as classes de estilo do Tailwind. */
 [hidden] {
   display: none !important;
 }
@@ -41,6 +42,7 @@ input {
   box-shadow: 0 0 0 2px rgb(59 130 246 / 10%);
 }
 
+/* Sem sugestões, retiramos o espaço para aproximar a busca dos resultados. */
 #suggestionsContainer:empty {
   display: none;
 }
@@ -156,6 +158,7 @@ input {
   color: #2563eb;
 }
 
+/* A dica flutua sobre a página para não deslocar os números do rodapé. */
 .stats-tooltip {
   position: fixed;
   z-index: 50;
@@ -238,6 +241,7 @@ input {
   background: rgb(15 23 42 / 28%);
 }
 
+/* Em telas pequenas, os controles e as estatísticas podem ocupar mais de uma linha. */
 @media (max-width: 580px) {
   .mode-tabs {
     width: 100%;
@@ -295,6 +299,7 @@ input {
 
 }
 
+/* Respeitamos a preferência do usuário por uma tela sem transições. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition: none !important;

@@ -12,6 +12,7 @@ let searchTimer;
 let searchController;
 
 async function api(url, options) {
+  // Pedimos os dados ao Python e devolvemos o resultado para quem atualiza a tela.
   const response = await fetch(url, options);
   const data = await response.json();
   if (!response.ok) throw new Error(data.erro || 'Não foi possível concluir a operação.');
@@ -21,6 +22,7 @@ async function api(url, options) {
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
+  // O conteúdo entra como texto, para o navegador não tratá-lo como HTML.
   if (text !== undefined) node.textContent = text;
   return node;
 }
@@ -59,6 +61,7 @@ function showEmptyState(title, detail, icon = 'search') {
 }
 
 function showInitialState() {
+  // A orientação acompanha a aba e o tipo de busca escolhido.
   const mode = currentView === 'cadastradas' ? wordMode : currentView;
   let title;
   let detail;
@@ -172,6 +175,7 @@ function renderWords(data) {
 
 async function search() {
   clearTimeout(searchTimer);
+  // Cancelamos a busca anterior para uma resposta atrasada não trocar o resultado atual.
   if (searchController) searchController.abort();
   const controller = new AbortController();
   searchController = controller;
@@ -189,6 +193,7 @@ async function search() {
   $('#resultsSummaryText').textContent = 'Buscando…';
   $('#resultsList').replaceChildren();
   const mode = currentView === 'cadastradas' ? wordMode : currentView;
+  // O cadastro tem sua própria rota, pois suas palavras ficam separadas dos documentos.
   const route = currentView === 'cadastradas' ? '/api/autocomplete' : '/api/documentos';
   try {
     const data = await api(`${route}?${new URLSearchParams({ modo: mode, termo: term })}`, { signal: controller.signal });
@@ -205,6 +210,7 @@ async function search() {
 }
 
 function showView(view) {
+  // Ao trocar de aba, ajustamos os controles e as estatísticas ao tipo de consulta.
   currentView = view;
   tabs.forEach((tab) => {
     const active = tab.dataset.view === view;
@@ -235,6 +241,7 @@ function updateRegisteredTotal(total) {
 
 async function loadState() {
   try {
+    // As contagens e os tempos vêm do servidor, em vez de ficar fixos no HTML.
     const state = await api('/api/state');
     $('#statDocs').textContent = formatNumber(state.documentos.length);
     $('#statTokens').textContent = formatNumber(state.total_palavras);
@@ -276,6 +283,7 @@ wordModes.forEach((button) => {
 $('#searchInput').addEventListener('input', () => {
   clearTimeout(searchTimer);
   if (searchController) searchController.abort();
+  // Esperamos uma pausa curta na digitação para evitar várias buscas seguidas.
   searchTimer = setTimeout(search, 180);
 });
 $('#searchForm').addEventListener('submit', (event) => {
@@ -303,6 +311,7 @@ function hideTooltip() {
 
 function positionTooltip() {
   if (!tooltipTarget) return;
+  // Mantemos a dica dentro da tela, mesmo quando o número fica perto das bordas.
   const target = tooltipTarget.getBoundingClientRect();
   const box = tooltip.getBoundingClientRect();
   const width = document.documentElement.clientWidth;
@@ -344,6 +353,7 @@ document.querySelectorAll('.stat-help').forEach((button) => {
     if (!pinnedTooltip) hideTooltip();
   });
   button.addEventListener('click', () => {
+    // O clique mantém a dica aberta, permitindo ler as explicações também no celular.
     if (pinnedTooltip === button) {
       hideTooltip();
     } else {
@@ -378,6 +388,7 @@ $('#insertForm').addEventListener('submit', async (event) => {
     $('#newWord').focus();
     return;
   }
+  // Bloqueamos o botão durante o envio para evitar cliques repetidos.
   $('#saveWordBtn').disabled = true;
   $('#insertStatus').textContent = 'Inserindo…';
   try {
