@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="pt-BR" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_standard" name="shell-type">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+      }
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#f8f9ff",
+            "primary": "#143ee4",
+            "primary-container": "#3b5bfd",
+            "on-surface": "#0b1c30",
+            "on-surface-variant": "#444656"
+          },
+          fontFamily: {
+            sans: ["Inter", "-apple-system", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#f8f9ff] font-sans text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-blue-100 selection:text-blue-900">
+<!-- Header Ultra Clean & Nítido -->
+<header class="w-full border-b border-slate-200/70 bg-white/80 backdrop-blur-sm sticky top-0 z-30">
+<div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-xs">
+<span class="material-symbols-outlined text-[17px]">account_tree</span>
+</div>
+<span class="font-semibold text-slate-900 tracking-tight text-base">BuscaTrie</span>
+
+</div>
+<div class="flex items-center gap-4 text-xs">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200/80 text-slate-700 text-xs font-medium transition-all shadow-xs cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[15px] text-slate-500">add</span>
+<span class="">Inserir Palavra</span>
+</button>
+
+<span class="text-slate-300">|</span>
+<span class="font-mono text-slate-400 text-[11px]">UVA • A1</span>
+</div>
+</div>
+</header>
+<!-- Container Principal -->
+<main class="w-full flex-1 flex flex-col items-center pt-10 pb-12 px-6 min-h-[540px]">
+<div class="w-full max-w-2xl flex flex-col items-center space-y-6">
+<!-- Título Central -->
+<div class="text-center space-y-1.5">
+<h1 class="text-2xl font-semibold tracking-tight text-slate-900">Busca Rápida de Textos</h1>
+<p class="text-sm text-slate-500 font-normal">Pesquisa instantânea em memória com árvore Trie e índice invertido</p>
+</div>
+<!-- Abas Discretas de Modo -->
+<div class="inline-flex p-1 bg-slate-100/90 border border-slate-200/60 rounded-xl text-xs font-medium text-slate-600">
+<button class="tab-pill cursor-pointer px-3.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs font-medium transition-all flex items-center gap-1.5" id="modeTrie" type="button">
+<span class="">Autocomplete / Prefixo</span>
+<span class="badge-complexity font-mono text-[10px] text-blue-600">O(m)</span>
+</button>
+<button class="tab-pill cursor-pointer px-3.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition-all flex items-center gap-1.5" id="modeHash" type="button">
+<span class="">Palavra Exata</span>
+<span class="badge-complexity font-mono text-[10px] text-slate-400">O(1)</span>
+</button>
+</div>
+<!-- Barra de Busca Spotlight Suave -->
+<div class="w-full relative">
+<div class="relative flex items-center bg-white rounded-2xl border border-slate-200/80 shadow-sm transition-all focus-within:border-blue-500/60 focus-within:ring-2 focus-within:ring-blue-500/10 hover:border-slate-300/90">
+<div class="pl-4 text-slate-400 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full px-3 py-3.5 bg-transparent text-slate-800 placeholder:text-slate-400 text-base outline-none font-normal" id="searchInput" placeholder="Digite um termo ou prefixo..." type="text" value="comp">
+<div class="pr-3.5 flex items-center">
+<button class="text-slate-400 hover:text-slate-600 p-1 rounded-md transition-colors cursor-pointer" id="clearInputBtn" title="Limpar busca" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- Sugestões Instantâneas do Autocomplete -->
+<div class="mt-3 flex items-center flex-wrap gap-1.5 text-xs transition-opacity duration-150 min-h-[30px]" id="suggestionsContainer">
+<span class="text-slate-400 font-medium mr-1 text-[11px]">Sugestões:</span>
+<button class="chip-item cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200/75 text-slate-700 hover:border-blue-300 hover:text-blue-600 transition-colors shadow-2xs" type="button">
+<span class=""><strong class="font-semibold text-blue-600">comp</strong>ilador</span>
+<span class="text-[10px] text-slate-400 font-mono">4 docs</span>
+</button>
+<button class="chip-item cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50/80 border border-blue-200/80 text-blue-700 hover:bg-blue-100/80 transition-colors shadow-2xs" type="button">
+<span class=""><strong class="font-semibold text-blue-700">comp</strong>lexidade</span>
+<span class="text-[10px] text-blue-600 font-mono">8 docs</span>
+</button>
+<button class="chip-item cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200/75 text-slate-700 hover:border-blue-300 hover:text-blue-600 transition-colors shadow-2xs" type="button">
+<span class=""><strong class="font-semibold text-blue-600">comp</strong>utação</span>
+<span class="text-[10px] text-slate-400 font-mono">12 docs</span>
+</button>
+<button class="chip-item cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200/75 text-slate-700 hover:border-blue-300 hover:text-blue-600 transition-colors shadow-2xs" type="button">
+<span class=""><strong class="font-semibold text-blue-600">comp</strong>utador</span>
+<span class="text-[10px] text-slate-400 font-mono">5 docs</span>
+</button>
+</div>
+</div>
+<!-- Área de Resultados Ultra Refinada -->
+<div class="w-full pt-1 space-y-3">
+<div class="flex items-center justify-between text-xs text-slate-400 px-1 font-normal">
+<span id="resultsSummaryText" class="">3 resultados para prefixo <span class="font-mono text-slate-700 font-medium">"comp"</span></span>
+<span class="">Tempo de busca: <span class="font-mono text-slate-700 font-medium" id="searchTimeVal">0.38 ms</span></span>
+</div>
+<div class="space-y-2.5" id="resultsList">
+<!-- Resultado 1 -->
+<article class="bg-white border border-slate-200/75 rounded-2xl p-5 shadow-2xs transition-all hover:border-slate-300">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[19px] text-slate-400">description</span>
+<h2 class="text-sm font-semibold text-slate-900 hover:text-blue-600 cursor-pointer transition-colors">
+                  algoritmos.txt
+                </h2>
+</div>
+<span class="bg-slate-100/80 text-slate-500 font-mono text-xs px-2.5 py-1 rounded-md font-medium" id="badge-doc-1">
+                8 ocorrências
+              </span>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed font-normal" id="text-doc-1">
+              ...o estudo formal da <mark class="bg-blue-50 text-blue-600 font-medium px-1.5 py-0.5 rounded border border-blue-100/60">complexidade</mark> de tempo define a viabilidade de uma solução. Na <mark class="bg-blue-50 text-blue-600 font-medium px-1.5 py-0.5 rounded border border-blue-100/60">computação</mark> moderna, estruturas indexadas aceleram consultas...
+            </p>
+</article>
+<!-- Resultado 2 -->
+<article class="bg-white border border-slate-200/75 rounded-2xl p-5 shadow-2xs transition-all hover:border-slate-300">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[19px] text-slate-400">description</span>
+<h2 class="text-sm font-semibold text-slate-900 hover:text-blue-600 cursor-pointer transition-colors">
+                  inteligencia_artificial.txt
+                </h2>
+</div>
+<span class="bg-slate-100/80 text-slate-500 font-mono text-xs px-2.5 py-1 rounded-md font-medium" id="badge-doc-2">
+                9 ocorrências
+              </span>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed font-normal" id="text-doc-2">
+              ...a capacidade <mark class="bg-blue-50 text-blue-600 font-medium px-1.5 py-0.5 rounded border border-blue-100/60">computacional</mark> dos clusters permitiu avanços. Todo <mark class="bg-blue-50 text-blue-600 font-medium px-1.5 py-0.5 rounded border border-blue-100/60">computador</mark> interconectado executa inferências paralelizadas...
+            </p>
+</article>
+<!-- Resultado 3 -->
+<article class="bg-white border border-slate-200/75 rounded-2xl p-5 shadow-2xs transition-all hover:border-slate-300">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[19px] text-slate-400">description</span>
+<h2 class="text-sm font-semibold text-slate-900 hover:text-blue-600 cursor-pointer transition-colors">
+                  engenharia_software.txt
+                </h2>
+</div>
+<span class="bg-slate-100/80 text-slate-500 font-mono text-xs px-2.5 py-1 rounded-md font-medium" id="badge-doc-3">
+                4 ocorrências
+              </span>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed font-normal" id="text-doc-3">
+              ...a fase léxica do <mark class="bg-blue-50 text-blue-600 font-medium px-1.5 py-0.5 rounded border border-blue-100/60">compilador</mark> gera uma tabela de símbolos mapeada por árvores Trie eficientes...
+            </p>
+</article>
+</div>
+</div>
+</div>
+</main>
+<!-- Rodapé Nítido, Suave e Naturalmente na Base -->
+<footer class="w-full py-4 border-t border-slate-200/60 bg-white/50 text-xs text-slate-400 font-mono text-center flex items-center justify-center gap-2 px-4 whitespace-nowrap">
+<span class=""><strong class="text-slate-600 font-medium">20 docs</strong></span>
+<span class="">•</span>
+<span class=""><strong class="text-slate-600 font-medium">154.832 tokens</strong></span>
+<span class="">•</span>
+<span class="relative inline-block"><strong class="text-slate-600 font-medium">18.452 termos únicos</strong> <span class="text-blue-600 font-medium">(100% Trie)</span><div class="absolute bottom-[calc(100%+8px)] left-1/2 -translate-x-1/2 z-50 pointer-events-auto"><div class="bg-slate-900 text-white rounded-lg shadow-xl px-3 py-2 border border-slate-700 text-left min-w-[240px] whitespace-normal font-sans"><div class="text-[10px] font-semibold text-blue-400 uppercase tracking-wider mb-1 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>Item 3.9 • Estatísticas Obrigatórias</div><div class="space-y-0.5 text-[11px] text-slate-300 font-normal font-mono leading-normal"><div class="">• Quantidade de termos distintos: <strong class="text-white font-semibold">18.452</strong></div><div class="">• Quantidade de palavras armazenadas na Trie: <strong class="text-white font-semibold">18.452</strong></div></div></div><div class="w-0 h-0 border-x-4 border-x-transparent border-t-4 border-t-slate-900 mx-auto -mt-px"></div></div></span>
+<span class="">•</span>
+<span class="">Build: <strong class="text-slate-600 font-medium">Trie 18.4ms</strong> / <strong class="text-slate-600 font-medium">Hash 34.2ms</strong></span>
+<span class="">•</span>
+<span class="">Busca: <strong class="text-slate-600 font-medium">Trie O(m)</strong> • <strong class="text-slate-600 font-medium">Hash O(1)</strong></span>
+</footer>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const input = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearInputBtn');
+      const chips = document.querySelectorAll('.chip-item');
+      const modeTrieBtn = document.getElementById('modeTrie');
+      const modeHashBtn = document.getElementById('modeHash');
+      const suggestionsContainer = document.getElementById('suggestionsContainer');
+      const resultsSummaryText = document.getElementById('resultsSummaryText');
+      const searchTimeVal = document.getElementById('searchTimeVal');
+
+      const badgeDoc1 = document.getElementById('badge-doc-1');
+      const badgeDoc2 = document.getElementById('badge-doc-2');
+      const badgeDoc3 = document.getElementById('badge-doc-3');
+
+      const textDoc1 = document.getElementById('text-doc-1');
+      const textDoc2 = document.getElementById('text-doc-2');
+      const textDoc3 = document.getElementById('text-doc-3');
+
+      // Clique nas sugestões de chips
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          const fullWord = chip.querySelector('span')?.textContent?.trim().split(' ')[0] || '';
+          if (input && fullWord) {
+            input.value = fullWord;
+            input.focus();
+          }
+        });
+      });
+
+      // Limpar campo de busca
+      if (clearBtn && input) {
+        clearBtn.addEventListener('click', () => {
+          input.value = '';
+          input.focus();
+        });
+      }
+
+      function switchMode(mode) {
+        if (mode === 'hash') {
+          // Ativa Palavra Exata O(1)
+          modeHashBtn.className = 'tab-pill cursor-pointer px-3.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs font-medium transition-all flex items-center gap-1.5';
+          const hashBadge = modeHashBtn.querySelector('.badge-complexity');
+          if (hashBadge) hashBadge.className = 'badge-complexity font-mono text-[10px] text-blue-600';
+
+          modeTrieBtn.className = 'tab-pill cursor-pointer px-3.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition-all flex items-center gap-1.5';
+          const trieBadge = modeTrieBtn.querySelector('.badge-complexity');
+          if (trieBadge) trieBadge.className = 'badge-complexity font-mono text-[10px] text-slate-400';
+
+          // Input muda para 'algoritmos'
+          if (input) input.value = 'algoritmos';
+
+          // Esconde sugestões suavemente preservando layout
+          if (suggestionsContainer) {
+            suggestionsContainer.classList.add('invisible', 'pointer-events-none');
+          }
+
+          // Atualiza status e tempo
+          if (resultsSummaryText) {
+            resultsSummaryText.innerHTML = '3 resultados para palavra exata <span class="font-mono text-slate-700 font-medium">"algoritmos"</span>';
+          }
+          if (searchTimeVal) {
+            searchTimeVal.textContent = '0.04 ms';
+          }
+
+          // Atualiza cards para ocorrências de 'algoritmos'
+          if (badgeDoc1) badgeDoc1.textContent = '8 ocorrências';
+          if (textDoc1) {
+            textDoc1.innerHTML = '...o estudo formal de <mark class="bg-blue-50 text-blue-600 font-medium px-1.5 py-0.5 rounded border border-blue-100/60">algoritmos</mark> e complexidade de tempo define a viabilidade de uma solução. Na computação moderna, <mark class="bg-blue-50 text-blue-600 font-medium px-1.5 py-0.5 rounded border border-blue-100/60">algoritmos</mark> eficientes aceleram consultas...';
+          }
+
+          if (badgeDoc2) badgeDoc2.textContent = '6 ocorrências';
+          if (textDoc2) {
+            textDoc2.innerHTML = '...a aplicação de <mark class="bg-blue-50 text-blue-600 font-medium px-1.5 py-0.5 rounded border border-blue-100/60">algoritmos</mark> de busca heurística e aprendizado computacional permitiu avanços. Todo cluster executa <mark class="bg-blue-50 text-blue-600 font-medium px-1.5 py-0.5 rounded border border-blue-100/60">algoritmos</mark> paralelizados...';
+          }
+
+          if (badgeDoc3) badgeDoc3.textContent = '5 ocorrências';
+          if (textDoc3) {
+            textDoc3.innerHTML = '...a seleção de <mark class="bg-blue-50 text-blue-600 font-medium px-1.5 py-0.5 rounded border border-blue-100/60">algoritmos</mark> adequados e estruturas de dados reduz a dívida técnica. A análise de <mark class="bg-blue-50 text-blue-600 font-medium px-1.5 py-0.5 rounded border border-blue-100/60">algoritmos</mark> é essencial na engenharia...';
+          }
+        } else {
+          // Ativa Autocomplete / Prefixo O(m)
+          modeTrieBtn.className = 'tab-pill cursor-pointer px-3.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-xs font-medium transition-all flex items-center gap-1.5';
+          const trieBadge = modeTrieBtn.querySelector('.badge-complexity');
+          if (trieBadge) trieBadge.className = 'badge-complexity font-mono text-[10px] text-blue-600';
+
+          modeHashBtn.className = 'tab-pill cursor-pointer px-3.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition-all flex items-center gap-1.5';
+          const hashBadge = modeHashBtn.querySelector('.badge-complexity');
+          if (hashBadge) hashBadge.className = 'badge-complexity font-mono text-[10px] text-slate-400';
+
+          // Restaura input para 'comp'
+          if (input) input.value = 'comp';
+
+          // Mostra sugestões
+          if (suggestionsContainer) {
+            suggestionsContainer.classList.remove('invisible', 'pointer-events-none');
+          }
+
+          // Restaura status e tempo
+          if (resultsSummaryText) {
+            resultsSummaryText.innerHTML = '3 resultados para prefixo <span class="font-mono text-slate-700 font-medium">"comp"</span>';
+          }
+          if (searchTimeVal) {
+            searchTimeVal.textContent = '0.38 ms';
+          }
+
+          // Restaura cards com destaques originais
+          if (badgeDoc1) badgeDoc1.textContent = '8 ocorrências';
+          if (textDoc1) {
+            textDoc1.innerHTML = '...o estudo formal da <mark class="bg-blue-50 text-blue-600 font-medium px-1.5 py-0.5 rounded border border-blue-100/60">complexidade</mark> de tempo define a viabilidade de uma solução. Na <mark class="bg-blue-50 text-blue-600 font-medium px-1.5 py-0.5 rounded border border-blue-100/60">computação</mark> moderna, estruturas indexadas aceleram consultas...';
+          }
+
+          if (badgeDoc2) badgeDoc2.textContent = '9 ocorrências';
+          if (textDoc2) {
+            textDoc2.innerHTML = '...a capacidade <mark class="bg-blue-50 text-blue-600 font-medium px-1.5 py-0.5 rounded border border-blue-100/60">computacional</mark> dos clusters permitiu avanços. Todo <mark class="bg-blue-50 text-blue-600 font-medium px-1.5 py-0.5 rounded border border-blue-100/60">computador</mark> interconectado executa inferências paralelizadas...';
+          }
+
+          if (badgeDoc3) badgeDoc3.textContent = '4 ocorrências';
+          if (textDoc3) {
+            textDoc3.innerHTML = '...a fase léxica do <mark class="bg-blue-50 text-blue-600 font-medium px-1.5 py-0.5 rounded border border-blue-100/60">compilador</mark> gera uma tabela de símbolos mapeada por árvores Trie eficientes...';
+          }
+        }
+      }
+
+      if (modeTrieBtn) {
+        modeTrieBtn.addEventListener('click', () => switchMode('trie'));
+      }
+      if (modeHashBtn) {
+        modeHashBtn.addEventListener('click', () => switchMode('hash'));
+      }
+    });
+  </script>
+
+
+
+
+
+
+</body></html>

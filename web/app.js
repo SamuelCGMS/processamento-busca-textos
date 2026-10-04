@@ -1,6 +1,15 @@
 const $ = (selector) => document.querySelector(selector);
 const formatNumber = (value) => new Intl.NumberFormat('pt-BR').format(value);
-const formatTime = (value) => `${new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 4, maximumFractionDigits: 4 }).format(value)} ms`;
+const formatTime = (value) => `${new Intl.NumberFormat('pt-BR', {
+  minimumFractionDigits: 4, maximumFractionDigits: 4
+}).format(value)} ms`;
+
+const tabs = Array.from(document.querySelectorAll('.tab-pill'));
+const wordModes = Array.from(document.querySelectorAll('.word-mode'));
+let currentView = 'prefixo';
+let wordMode = 'prefixo';
+let searchTimer;
+let searchController;
 
 async function api(url, options) {
   const response = await fetch(url, options);
@@ -17,169 +26,375 @@ function el(tag, className, text) {
 }
 
 function highlightedWord(word, prefix) {
-  const item = el('span', 'word-mark');
+  const node = el('span', 'word-result');
   if (word.startsWith(prefix)) {
-    item.append(el('strong', '', word.slice(0, prefix.length)), document.createTextNode(word.slice(prefix.length)));
+    node.append(el('strong', 'font-semibold text-blue-600', word.slice(0, prefix.length)));
+    node.append(document.createTextNode(word.slice(prefix.length)));
   } else {
-    item.textContent = word;
+    node.textContent = word;
   }
-  return item;
+  return node;
 }
 
-function resultHeader(title, detail, time) {
-  const header = el('div', 'results-heading');
-  const text = el('div');
-  text.append(el('p', 'eyebrow', 'Resultado da consulta'), el('h3', '', title), el('p', 'results-detail', detail));
-  header.append(text, el('span', 'time-badge', `Tempo ${formatTime(time)}`));
-  return header;
+function card() {
+  return el('article', 'bg-white border border-slate-200/75 rounded-2xl p-5 shadow-2xs transition-all hover:border-slate-300');
 }
 
-function emptyResult(title, detail, time) {
-  const wrap = el('div', 'result-empty result-empty-after');
-  wrap.append(el('span', 'result-symbol', '∅'), el('h3', '', title), el('p', '', detail), el('span', 'time-badge', `Tempo ${formatTime(time)}`));
-  return wrap;
+function showMessage(title, detail) {
+  const item = card();
+  item.append(el('h2', 'text-sm font-semibold text-slate-900', title));
+  item.append(el('p', 'text-xs text-slate-500 leading-relaxed mt-2', detail));
+  $('#resultsList').replaceChildren(item);
 }
 
-function renderAutocomplete(data) {
-  const target = $('#auto-results');
+function showEmptyState(title, detail, icon = 'search') {
+  const item = el('div', 'empty-state');
+  const symbol = el('span', 'empty-state-icon material-symbols-outlined', icon);
+  symbol.setAttribute('aria-hidden', 'true');
+  const content = el('div', 'empty-state-content');
+  content.append(el('h2', 'empty-state-title', title));
+  content.append(el('p', 'empty-state-description', detail));
+  item.append(symbol, content);
+  $('#resultsList').replaceChildren(item);
+}
+
+function showInitialState() {
+  const mode = currentView === 'cadastradas' ? wordMode : currentView;
+  let title;
+  let detail;
+  if (currentView === 'cadastradas') {
+    title = mode === 'prefixo' ? 'Explore as palavras cadastradas' : 'Confira se a palavra está cadastrada';
+    detail = mode === 'prefixo'
+      ? 'Digite um prefixo para listar as palavras que começam com ele.'
+      : 'Digite a palavra completa para verificar se ela está na lista.';
+  } else {
+    title = mode === 'prefixo' ? 'Encontre palavras e documentos' : 'Busque uma palavra exata';
+    detail = mode === 'prefixo'
+      ? 'Digite uma palavra ou o começo dela para ver sugestões e encontrar documentos.'
+      : 'Digite a palavra completa para ver em quais documentos ela aparece.';
+  }
+  showEmptyState(title, detail, mode === 'prefixo' ? 'manage_search' : 'search');
+}
+
+function setSummary(count, kind, data) {
+  const text = `${formatNumber(count)} ${kind} para ${data.modo === 'prefixo' ? 'prefixo' : 'palavra exata'} `;
+  $('#resultsSummaryText').replaceChildren(
+    document.createTextNode(text),
+    el('span', 'font-mono text-slate-700 font-medium', `“${data.termo}”`)
+  );
+  $('#searchTimeVal').textContent = formatTime(data.tempo_ms);
+}
+
+function renderSuggestions(matches, prefix) {
+  const target = $('#suggestionsContainer');
   target.replaceChildren();
-  if (data.modo === 'palavra') {
-    const found = data.resultado;
-    target.append(resultHeader(found ? 'Palavra encontrada' : 'Palavra não encontrada', `Busca exata por “${data.termo}”`, data.tempo_ms));
-    const state = el('div', `exact-result ${found ? 'found' : 'missing'}`);
-    state.append(el('span', 'exact-icon', found ? '✓' : '×'), highlightedWord(data.termo, data.termo), el('span', 'exact-caption', found ? 'Existe na Trie' : 'Ainda não está na Trie'));
-    target.append(state);
-    return;
-  }
-  if (!data.resultado.length) {
-    target.append(emptyResult('Nenhuma sugestão encontrada', `Não há palavras cadastradas com o prefixo “${data.termo}”.`, data.tempo_ms));
-    return;
-  }
-  target.append(resultHeader(`${formatNumber(data.resultado.length)} ${data.resultado.length === 1 ? 'sugestão' : 'sugestões'}`, `Palavras iniciadas por “${data.termo}”`, data.tempo_ms));
-  const list = el('ul', 'word-list');
-  data.resultado.forEach((word) => {
-    const row = el('li');
-    row.append(highlightedWord(word, data.termo));
-    list.append(row);
+  if (currentView !== 'prefixo' || !Object.keys(matches).length) return;
+  target.append(el('span', 'text-slate-400 font-medium mr-1 text-[11px]', 'Sugestões:'));
+  Object.entries(matches).forEach(([word, files]) => {
+    const chip = el('button', 'chip-item cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200/75 text-slate-700 hover:border-blue-300 hover:text-blue-600 transition-colors shadow-2xs');
+    chip.type = 'button';
+    chip.append(highlightedWord(word, prefix));
+    chip.append(el('span', 'text-[10px] text-slate-400 font-mono', `${files.length} ${files.length === 1 ? 'doc' : 'docs'}`));
+    chip.addEventListener('click', () => {
+      $('#searchInput').value = word;
+      showView('palavra');
+      $('#searchInput').focus();
+    });
+    target.append(chip);
   });
-  target.append(list);
-}
-
-function documentChip(name) {
-  return el('span', 'document-chip', name);
 }
 
 function renderDocuments(data) {
-  const target = $('#doc-results');
-  target.replaceChildren();
+  const matches = data.modo === 'prefixo' ? data.resultado : { [data.termo]: data.resultado };
+  renderSuggestions(matches, data.termo);
+
+  // Um arquivo pode aparecer em várias palavras do prefixo; mostramos um único card.
+  const documents = new Map();
+  Object.entries(matches).forEach(([word, files]) => {
+    files.forEach((file) => {
+      if (!documents.has(file)) documents.set(file, []);
+      documents.get(file).push(word);
+    });
+  });
+  setSummary(documents.size, documents.size === 1 ? 'documento' : 'documentos', data);
+  $('#resultsList').replaceChildren();
+  if (!documents.size) {
+    const suggestion = data.modo === 'prefixo' ? 'Tente outra palavra ou outro prefixo.' : 'Tente outra palavra completa.';
+    showEmptyState('Nenhum documento encontrado', `${suggestion} As buscas usam os termos que ficaram após remover as stopwords.`, 'search_off');
+    return;
+  }
+
+  Array.from(documents).sort(([a], [b]) => a.localeCompare(b, 'pt-BR')).forEach(([file, words]) => {
+    const item = card();
+    const header = el('div', 'result-card-header flex items-center justify-between mb-2');
+    const name = el('div', 'flex items-center gap-2');
+    const icon = el('span', 'material-symbols-outlined text-[19px] text-slate-400', 'description');
+    icon.setAttribute('aria-hidden', 'true');
+    name.append(icon, el('h2', 'result-name text-sm font-semibold text-slate-900', file));
+    header.append(name, el('span', 'bg-slate-100/80 text-slate-500 font-mono text-xs px-2.5 py-1 rounded-md font-medium', `${words.length} ${words.length === 1 ? 'termo encontrado' : 'termos encontrados'}`));
+    const detail = el('p', 'text-xs text-slate-600 leading-relaxed font-normal');
+    detail.append(document.createTextNode('Palavras encontradas neste documento: '));
+    words.forEach((word, index) => {
+      if (index) detail.append(document.createTextNode(' '));
+      detail.append(el('mark', 'word-result bg-blue-50 text-blue-600 font-medium px-1.5 py-0.5 rounded border border-blue-100/60', word));
+    });
+    item.append(header, detail);
+    $('#resultsList').append(item);
+  });
+}
+
+function renderWords(data) {
   if (data.modo === 'palavra') {
-    if (!data.resultado.length) {
-      target.append(emptyResult('Nenhum documento encontrado', `O termo “${data.termo}” não está no índice.`, data.tempo_ms));
-      return;
+    setSummary(data.resultado ? 1 : 0, data.resultado ? 'palavra encontrada' : 'palavras encontradas', data);
+    if (data.resultado) {
+      showMessage('Palavra cadastrada', `“${data.termo}” está na lista de palavras cadastradas.`);
+    } else {
+      showEmptyState('Palavra não cadastrada', `“${data.termo}” ainda não foi cadastrada. Use Inserir Palavra para adicioná-la.`, 'search_off');
     }
-    target.append(resultHeader(`${formatNumber(data.resultado.length)} ${data.resultado.length === 1 ? 'documento' : 'documentos'}`, `Arquivos que contêm “${data.termo}”`, data.tempo_ms));
-    const list = el('ul', 'file-results');
-    data.resultado.forEach((name) => list.append(el('li', '', name)));
-    target.append(list);
     return;
   }
-  const entries = Object.entries(data.resultado);
-  if (!entries.length) {
-    target.append(emptyResult('Nenhum termo encontrado', `O vocabulário não contém termos iniciados por “${data.termo}”.`, data.tempo_ms));
+  setSummary(data.resultado.length, data.resultado.length === 1 ? 'palavra' : 'palavras', data);
+  if (!data.resultado.length) {
+    showEmptyState('Nenhuma palavra encontrada', 'Tente outro prefixo ou use Inserir Palavra para cadastrar uma nova palavra.', 'search_off');
     return;
   }
-  target.append(resultHeader(`${formatNumber(entries.length)} ${entries.length === 1 ? 'termo' : 'termos'}`, `Vocabulário iniciado por “${data.termo}”`, data.tempo_ms));
-  const list = el('ul', 'term-results');
-  entries.forEach(([word, files]) => {
-    const row = el('li', 'term-row');
-    const filesWrap = el('div', 'chip-wrap');
-    files.forEach((file) => filesWrap.append(documentChip(file)));
-    row.append(highlightedWord(word, data.termo), filesWrap);
+  const item = card();
+  item.append(el('h2', 'text-sm font-semibold text-slate-900 mb-3', 'Palavras com esse prefixo'));
+  const list = el('ul', 'flex flex-wrap gap-2');
+  data.resultado.forEach((word) => {
+    const row = el('li', 'word-result bg-blue-50/80 border border-blue-100/60 rounded-lg px-2.5 py-1.5 text-xs text-slate-700');
+    row.append(highlightedWord(word, data.termo));
     list.append(row);
   });
-  target.append(list);
+  item.append(list);
+  $('#resultsList').replaceChildren(item);
 }
 
-function setLoading(target) {
-  target.replaceChildren(el('div', 'loading-state', 'Consultando…'));
+async function search() {
+  clearTimeout(searchTimer);
+  if (searchController) searchController.abort();
+  const controller = new AbortController();
+  searchController = controller;
+  const term = $('#searchInput').value.trim();
+  $('#suggestionsContainer').replaceChildren();
+  $('#searchTimeVal').textContent = '—';
+  $('#resultsSummary').hidden = !term;
+  if (!term) {
+    $('#resultsArea').setAttribute('aria-busy', 'false');
+    $('#resultsSummaryText').textContent = '';
+    showInitialState();
+    return;
+  }
+  $('#resultsArea').setAttribute('aria-busy', 'true');
+  $('#resultsSummaryText').textContent = 'Buscando…';
+  $('#resultsList').replaceChildren();
+  const mode = currentView === 'cadastradas' ? wordMode : currentView;
+  const route = currentView === 'cadastradas' ? '/api/autocomplete' : '/api/documentos';
+  try {
+    const data = await api(`${route}?${new URLSearchParams({ modo: mode, termo: term })}`, { signal: controller.signal });
+    if (controller.signal.aborted) return;
+    if (currentView === 'cadastradas') renderWords(data);
+    else renderDocuments(data);
+  } catch (error) {
+    if (controller.signal.aborted) return;
+    $('#resultsSummaryText').textContent = 'Não foi possível buscar';
+    showMessage('Confira o servidor', 'Não foi possível concluir a busca. Verifique se o servidor está aberto e tente novamente pressionando Enter.');
+  } finally {
+    if (searchController === controller) $('#resultsArea').setAttribute('aria-busy', 'false');
+  }
 }
 
-function setError(target, message) {
-  target.replaceChildren(el('div', 'error-state', message));
-}
-
-function connectSearch(formSelector, endpoint, targetSelector, render) {
-  const form = $(formSelector);
-  const target = $(targetSelector);
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const termo = form.elements.termo.value.trim();
-    if (!termo) return;
-    const modo = form.elements.modo.value;
-    const button = form.querySelector('button[type="submit"]');
-    button.disabled = true;
-    setLoading(target);
-    try {
-      const data = await api(`${endpoint}?modo=${encodeURIComponent(modo)}&termo=${encodeURIComponent(termo)}`);
-      render(data);
-    } catch (error) {
-      setError(target, error.message);
-    } finally {
-      button.disabled = false;
-    }
+function showView(view) {
+  currentView = view;
+  tabs.forEach((tab) => {
+    const active = tab.dataset.view === view;
+    tab.setAttribute('aria-selected', String(active));
+    tab.tabIndex = active ? 0 : -1;
+    if (active) $('#searchPanel').setAttribute('aria-labelledby', tab.id);
   });
+  $('#wordControls').hidden = view !== 'cadastradas';
+  $('#suggestionsContainer').hidden = view === 'cadastradas';
+  $('#suggestionsContainer').classList.toggle('invisible', view === 'palavra');
+  $('#documentStats').hidden = view === 'cadastradas';
+  $('#wordStats').hidden = view !== 'cadastradas';
+  hideTooltip();
+  $('#queryTimeHelp').dataset.helpSection = view === 'cadastradas'
+    ? 'Parte I • Tempo de consulta' : 'Item 3.9 • Estatísticas obrigatórias';
+  const mode = view === 'cadastradas' ? wordMode : view;
+  const scope = view === 'cadastradas' ? 'nas palavras cadastradas' : 'nos documentos';
+  $('#searchLabel').textContent = `Buscar por ${mode === 'prefixo' ? 'prefixo' : 'palavra exata'} ${scope}`;
+  $('#searchInput').placeholder = mode === 'prefixo' ? 'Digite um termo ou prefixo...' : 'Digite uma palavra completa...';
+  search();
+}
+
+function updateRegisteredTotal(total) {
+  $('#registeredTotal').textContent = `${formatNumber(total)} ${total === 1 ? 'palavra cadastrada' : 'palavras cadastradas'}`;
+  $('#statRegisteredWords').textContent = formatNumber(total);
+  $('#statRegisteredTrie').textContent = formatNumber(total);
 }
 
 async function loadState() {
   try {
-    const data = await api('/api/state');
-    $('#auto-count').textContent = formatNumber(data.autocomplete_total);
-    $('#doc-count').textContent = formatNumber(data.documentos.length);
-    $('#stat-words').textContent = formatNumber(data.total_palavras);
-    $('#stat-terms').textContent = formatNumber(data.termos_distintos);
-    $('#stat-trie-words').textContent = formatNumber(data.palavras_trie);
-    $('#stat-trie-time').textContent = formatTime(data.tempo_trie_ms);
-    $('#stat-index-time').textContent = formatTime(data.tempo_indice_ms);
-    const list = $('#document-list');
-    list.replaceChildren();
-    data.documentos.forEach((name) => list.append(el('li', '', name)));
+    const state = await api('/api/state');
+    $('#statDocs').textContent = formatNumber(state.documentos.length);
+    $('#statTokens').textContent = formatNumber(state.total_palavras);
+    $('#statTerms').textContent = formatNumber(state.termos_distintos);
+    $('#statTrieWords').textContent = formatNumber(state.palavras_trie);
+    $('#statTrieTime').textContent = formatTime(state.tempo_trie_ms);
+    $('#statIndexTime').textContent = formatTime(state.tempo_indice_ms);
+    updateRegisteredTotal(state.autocomplete_total);
   } catch (error) {
-    $('#document-list').replaceChildren(el('li', 'error-text', 'Não foi possível carregar os documentos.'));
-    $('#auto-results').replaceChildren(el('div', 'error-state', 'Não foi possível conectar ao servidor local.'));
-    $('#doc-results').replaceChildren(el('div', 'error-state', 'Não foi possível conectar ao servidor local.'));
+    $('#stateError').hidden = false;
+    $('#stateError').textContent = 'Não foi possível carregar as estatísticas. Confira o servidor e recarregue a página.';
+    $('#registeredTotal').textContent = 'Total indisponível';
   }
 }
 
-connectSearch('#auto-form', '/api/autocomplete', '#auto-results', renderAutocomplete);
-connectSearch('#doc-form', '/api/documentos', '#doc-results', renderDocuments);
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => showView(tab.dataset.view));
+  tab.addEventListener('keydown', (event) => {
+    let next;
+    if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+    else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = tabs.length - 1;
+    else return;
+    event.preventDefault();
+    showView(tabs[next].dataset.view);
+    tabs[next].focus();
+  });
+});
 
-$('#insert-form').addEventListener('submit', async (event) => {
+wordModes.forEach((button) => {
+  button.addEventListener('click', () => {
+    wordMode = button.dataset.wordMode;
+    wordModes.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    showView('cadastradas');
+  });
+});
+
+$('#searchInput').addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  if (searchController) searchController.abort();
+  searchTimer = setTimeout(search, 180);
+});
+$('#searchForm').addEventListener('submit', (event) => {
   event.preventDefault();
-  const form = event.currentTarget;
-  const input = $('#insert-input');
-  const message = $('#insert-message');
-  const palavra = input.value.trim();
-  if (!palavra) return;
-  const button = form.querySelector('button');
-  button.disabled = true;
-  message.textContent = 'Inserindo…';
-  message.className = 'form-message';
+  search();
+});
+$('#clearInputBtn').addEventListener('click', () => {
+  $('#searchInput').value = '';
+  search();
+  $('#searchInput').focus();
+});
+
+const tooltip = $('#statsTooltip');
+let tooltipTarget;
+let pinnedTooltip;
+let tooltipTimer;
+
+function hideTooltip() {
+  clearTimeout(tooltipTimer);
+  if (tooltipTarget) tooltipTarget.removeAttribute('aria-describedby');
+  tooltip.hidden = true;
+  tooltipTarget = null;
+  pinnedTooltip = null;
+}
+
+function positionTooltip() {
+  if (!tooltipTarget) return;
+  const target = tooltipTarget.getBoundingClientRect();
+  const box = tooltip.getBoundingClientRect();
+  const width = document.documentElement.clientWidth;
+  const height = document.documentElement.clientHeight;
+  const left = Math.max(12, Math.min(target.left + target.width / 2 - box.width / 2, width - box.width - 12));
+  const above = target.top - box.height - 10 >= 12;
+  const top = above ? target.top - box.height - 10 : target.bottom + 10;
+  tooltip.style.left = `${left}px`;
+  tooltip.style.top = `${Math.max(12, Math.min(top, height - box.height - 12))}px`;
+  tooltip.style.setProperty('--arrow-left', `${Math.max(16, Math.min(target.left + target.width / 2 - left, box.width - 16))}px`);
+  tooltip.dataset.placement = above ? 'above' : 'below';
+}
+
+function showTooltip(button) {
+  clearTimeout(tooltipTimer);
+  if (tooltipTarget && tooltipTarget !== button) hideTooltip();
+  tooltipTarget = button;
+  $('#tooltipSection').textContent = button.dataset.helpSection || 'Item 3.9 • Estatísticas obrigatórias';
+  $('#tooltipTitle').textContent = button.dataset.helpTitle;
+  const value = button.dataset.helpValue ? $(button.dataset.helpValue).textContent : '';
+  $('#tooltipValue').hidden = !value;
+  $('#tooltipValue').textContent = value === '—' ? 'Ainda não há uma medição disponível.' : `Valor: ${value}`;
+  $('#tooltipDescription').textContent = button.dataset.helpText;
+  button.setAttribute('aria-describedby', 'statsTooltip');
+  tooltip.hidden = false;
+  positionTooltip();
+}
+
+function scheduleTooltipClose() {
+  if (pinnedTooltip || document.activeElement === tooltipTarget) return;
+  tooltipTimer = setTimeout(hideTooltip, 150);
+}
+
+document.querySelectorAll('.stat-help').forEach((button) => {
+  button.addEventListener('pointerenter', () => showTooltip(button));
+  button.addEventListener('pointerleave', scheduleTooltipClose);
+  button.addEventListener('focus', () => showTooltip(button));
+  button.addEventListener('blur', () => {
+    if (!pinnedTooltip) hideTooltip();
+  });
+  button.addEventListener('click', () => {
+    if (pinnedTooltip === button) {
+      hideTooltip();
+    } else {
+      showTooltip(button);
+      pinnedTooltip = button;
+    }
+  });
+});
+tooltip.addEventListener('pointerenter', () => clearTimeout(tooltipTimer));
+tooltip.addEventListener('pointerleave', scheduleTooltipClose);
+document.addEventListener('pointerdown', (event) => {
+  if (!event.target.closest('.stat-help, #statsTooltip')) hideTooltip();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') hideTooltip();
+});
+window.addEventListener('resize', positionTooltip);
+window.addEventListener('scroll', positionTooltip, { passive: true });
+
+$('#insertWordBtn').addEventListener('click', () => {
+  $('#insertForm').reset();
+  $('#insertStatus').textContent = '';
+  $('#insertDialog').showModal();
+});
+$('#closeInsertBtn').addEventListener('click', () => $('#insertDialog').close());
+$('#cancelInsertBtn').addEventListener('click', () => $('#insertDialog').close());
+$('#insertForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const word = $('#newWord').value.trim();
+  if (!word || /\s/.test(word)) {
+    $('#insertStatus').textContent = 'Digite somente uma palavra, sem espaços.';
+    $('#newWord').focus();
+    return;
+  }
+  $('#saveWordBtn').disabled = true;
+  $('#insertStatus').textContent = 'Inserindo…';
   try {
     const data = await api('/api/autocomplete/inserir', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ palavra }),
+      body: JSON.stringify({ palavra: word })
     });
-    $('#auto-count').textContent = formatNumber(data.autocomplete_total);
-    message.textContent = data.ja_existia ? `“${data.palavra}” já estava cadastrada.` : `“${data.palavra}” foi inserida na Trie.`;
-    message.classList.add('success');
-    input.value = '';
+    $('#insertStatus').textContent = data.ja_existia ? `“${data.palavra}” já estava cadastrada.` : `“${data.palavra}” foi cadastrada.`;
+    updateRegisteredTotal(data.autocomplete_total);
+    if (currentView === 'cadastradas') search();
   } catch (error) {
-    message.textContent = error.message;
-    message.classList.add('error-text');
+    $('#insertStatus').textContent = 'Não foi possível inserir. Confira o servidor e tente novamente.';
   } finally {
-    button.disabled = false;
+    $('#saveWordBtn').disabled = false;
   }
 });
 
 loadState();
+showView('prefixo');
