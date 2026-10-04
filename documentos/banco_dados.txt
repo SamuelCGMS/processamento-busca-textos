@@ -7,3 +7,29 @@ Bancos de dados relacionais organizam a informação em tabelas compostas por li
 Bancos de dados não relacionais, ou NoSQL, surgiram para atender cenários em que o modelo relacional tradicional apresenta limitações, como grandes volumes de dados não estruturados, alta necessidade de escalabilidade horizontal ou esquemas de dados muito flexíveis. Exemplos incluem bancos orientados a documentos, bancos de grafos e bancos baseados em pares chave-valor, estes últimos utilizando internamente estruturas muito semelhantes a tabelas hash.
 
 A escolha entre diferentes estratégias de indexação, assim como a escolha entre uma Trie, uma tabela hash ou uma árvore balanceada, depende do tipo de consulta que será realizada com maior frequência, do volume de dados envolvido e das restrições de tempo de resposta exigidas pela aplicação.
+
+Modelagem e organização dos registros
+
+Antes de criar tabelas, é necessário entender quais informações o sistema precisa guardar e como elas se relacionam. Em uma biblioteca, livros, leitores e empréstimos representam entidades diferentes. O empréstimo liga um leitor a um exemplar e registra datas relevantes. Separar essas informações evita copiar os mesmos dados em vários lugares e ajuda a definir quais alterações devem acontecer juntas.
+
+Uma chave primária identifica cada registro de maneira única. Uma chave estrangeira permite associar registros de tabelas diferentes e pode ajudar o banco a impedir referências a itens inexistentes. As restrições de integridade também podem exigir valores obrigatórios ou impedir repetições em uma coluna. Essas regras complementam a validação feita pela aplicação e tornam o comportamento mais consistente quando diferentes operações acessam os mesmos dados.
+
+Consultas e índices
+
+Uma consulta pode selecionar registros, combinar tabelas e calcular agrupamentos. O resultado depende tanto da expressão escrita quanto dos dados armazenados. Uma busca por igualdade, uma busca por intervalo e uma ordenação podem exigir estratégias de acesso diferentes. Criar um índice para uma coluna não significa que todas as consultas ficarão mais rápidas; o benefício depende dos filtros, da distribuição dos valores e do trabalho necessário para obter a resposta.
+
+O plano de execução descreve as etapas escolhidas pelo gerenciador para responder a uma consulta. Ele pode indicar uma leitura sequencial, o uso de um índice ou uma operação de junção. Avaliar esse plano ajuda a entender por que uma consulta examinou muitos registros ou realizou uma ordenação. Essa observação deve acompanhar a análise dos requisitos, pois uma consulta aparentemente simples pode devolver uma quantidade muito grande de informações.
+
+O índice invertido usado na busca de textos tem uma finalidade específica: relacionar um termo aos documentos em que ele aparece. Já um índice em uma tabela pode apoiar a localização de linhas por valores de uma coluna. As duas soluções organizam caminhos de acesso aos dados, mas suas representações e operações não são iguais. Escolher a estrutura correta exige compreender o tipo de consulta que o usuário fará e quais respostas precisam ser produzidas.
+
+Transações e concorrência
+
+Uma transação reúne operações que devem formar uma unidade. Ao registrar um empréstimo, o sistema pode precisar criar o registro correspondente e alterar a disponibilidade do exemplar. Se apenas uma dessas etapas for concluída, os dados podem ficar inconsistentes. A atomicidade permite confirmar o conjunto ou desfazer suas alterações, enquanto as demais propriedades das transações tratam da validade, da interação e da permanência dos resultados.
+
+Quando vários usuários trabalham ao mesmo tempo, surgem problemas de concorrência. Duas pessoas podem tentar reservar o último exemplar disponível, ou uma consulta pode acontecer durante uma atualização. O banco oferece mecanismos de isolamento e controle dessas situações. O nível escolhido envolve compromissos entre o comportamento esperado e os recursos utilizados, por isso deve acompanhar as necessidades reais do sistema.
+
+Manutenção e recuperação
+
+Uma cópia de segurança permite recuperar informações após uma falha, mas sua existência não basta. É preciso verificar se o procedimento de restauração funciona e se a cópia contém os dados necessários. Registrar alterações, acompanhar o crescimento das tabelas e revisar índices também fazem parte da manutenção. Essas tarefas ajudam a manter o banco utilizável durante a evolução da aplicação.
+
+Em uma coleção de documentos mantida apenas em memória, a situação é mais simples: os arquivos originais continuam disponíveis e o índice pode ser reconstruído na próxima execução. Ainda assim, alterações no conteúdo exigem uma nova preparação para que as consultas representem a base atual. Essa diferença entre dados originais e estruturas derivadas é importante para explicar o funcionamento de um mecanismo de busca.

@@ -7,3 +7,33 @@ Redes neurais artificiais são modelos inspirados no funcionamento do cérebro h
 Estruturas de dados clássicas, como Trie, tabelas hash e índices invertidos, continuam relevantes mesmo em sistemas modernos de inteligência artificial, pois são utilizadas em etapas de pré-processamento, indexação de grandes volumes de documentos e recuperação eficiente de informação, um problema conhecido como recuperação de informação ou information retrieval.
 
 Um mecanismo de busca simples, que utiliza índice invertido e estruturas de prefixo, pode ser visto como um exemplo introdutório dos princípios que sustentam sistemas de busca muito mais sofisticados, incluindo aqueles usados por grandes motores de busca da internet e por assistentes baseados em inteligência artificial.
+
+Preparação dos dados
+
+Um modelo de aprendizado depende dos exemplos utilizados durante seu desenvolvimento. Antes do treinamento, precisamos observar a origem dos dados, a qualidade dos registros e as diferenças entre as situações representadas. Um conjunto com muitos exemplos repetidos pode parecer grande sem oferecer variedade suficiente. Ausências, erros de preenchimento e mudanças na forma de coleta também podem afetar o resultado, mesmo quando o algoritmo está implementado corretamente.
+
+A separação entre dados de treinamento e dados de avaliação ajuda a verificar se o modelo consegue lidar com exemplos que não foram usados no ajuste. Quando informações da avaliação entram indevidamente no treinamento, a medida obtida pode ser otimista e não representar o uso posterior. Por isso, preparar a base envolve mais do que transformar cada entrada em um formato aceito pelo programa.
+
+Representação de textos
+
+Um texto precisa ser representado de alguma maneira para que um modelo possa trabalhar com ele. Uma abordagem simples conta a presença ou a frequência de palavras e cria um vetor de características. Essa representação permite comparar documentos por termos compartilhados, mas não descreve completamente a ordem das palavras nem o significado de uma frase. Duas mensagens com o mesmo vocabulário podem ter sentidos diferentes.
+
+Representações mais elaboradas procuram incorporar relações entre palavras e contextos. Mesmo assim, decisões de tratamento continuam importantes. Preservar ou remover acentos, separar pontuação e reconhecer termos compostos pode alterar a informação disponível. O objetivo da aplicação deve orientar essas escolhas: um mecanismo de consulta literal pode exigir um comportamento diferente daquele usado para classificar assuntos ou interpretar perguntas.
+
+Classificação e agrupamento
+
+Na classificação, o modelo aprende a associar entradas a categorias conhecidas. Um exemplo seria identificar se uma mensagem está relacionada a atendimento, cobrança ou suporte. A qualidade da classificação depende da definição das categorias e dos exemplos disponíveis. Categorias muito vagas ou registros classificados de maneira inconsistente dificultam a avaliação, porque o próprio resultado esperado fica pouco claro.
+
+O agrupamento reúne entradas semelhantes sem depender necessariamente de categorias fornecidas previamente. Documentos com termos próximos podem formar grupos relacionados a um assunto, mas interpretar esses grupos ainda exige cuidado. Uma semelhança calculada pelo programa não garante que todos os textos tenham a mesma intenção, nem substitui a leitura quando o contexto é relevante.
+
+Avaliação e limitações
+
+Uma medida isolada pode esconder diferenças entre os tipos de erro. Em um problema de classificação, precisamos considerar tanto as respostas corretas quanto as categorias confundidas. A proporção de exemplos em cada categoria também importa: acertar a categoria mais frequente pode produzir um número aparentemente bom e ainda falhar nas demais situações. Avaliar o comportamento por grupos de exemplos ajuda a identificar essas limitações.
+
+Em sistemas que respondem com base em documentos, localizar trechos relevantes não significa comprovar que uma resposta gerada está correta. É necessário considerar a qualidade das fontes, a relação entre a pergunta e o material recuperado e a possibilidade de informação ausente. Um índice lexical simples pode servir como componente de recuperação, mas seu comportamento continua restrito às palavras e aos prefixos presentes na base.
+
+Relação com estruturas de dados
+
+Mesmo uma aplicação que utiliza modelos de aprendizado precisa organizar entradas, identificadores e resultados. Dicionários permitem associar chaves a registros, conjuntos ajudam a evitar repetições e árvores podem apoiar consultas específicas. Algoritmos de preparação e recuperação continuam contribuindo para o tempo e o uso de memória do sistema, independentemente da complexidade do modelo empregado.
+
+Um projeto introdutório de busca textual permite observar essas etapas de forma direta. Podemos verificar quais palavras foram mantidas, quais documentos ficaram associados a cada termo e por que um prefixo produz determinada lista. Essa transparência ajuda a compreender a diferença entre recuperar informação por correspondência literal e interpretar conteúdo por relações de significado.

@@ -1,0 +1,31 @@
+Processamento de textos e preparação para consultas
+
+Um documento de texto contém palavras, sinais de pontuação, espaços e outras informações que precisam ser interpretadas antes da busca. A preparação transforma esse conteúdo em unidades que o programa consegue organizar. Cada decisão altera o que será considerado uma correspondência. Por isso, a etapa de processamento deve ser explicada junto com os exemplos de consulta, e não tratada apenas como uma limpeza genérica.
+
+Leitura e codificação
+
+Uma codificação define como caracteres são representados em bytes. Ler um arquivo usando uma codificação incompatível pode gerar erros ou caracteres incorretos. Em textos em português, letras acentuadas precisam ser preservadas corretamente. Utilizar UTF-8 de forma consistente ajuda a manter o conteúdo legível e evita diferenças causadas apenas pela interpretação do arquivo durante a leitura.
+
+Também é importante descobrir quais arquivos fazem parte da base. Uma pasta pode receber novos documentos depois que o programa foi escrito. Procurar automaticamente os arquivos com a extensão esperada permite ampliar a coleção sem modificar a lógica de leitura. A ordem de processamento pode ser definida para facilitar a comparação entre execuções, mas não deve substituir a descoberta dos arquivos existentes.
+
+Normalização e separação
+
+Converter letras para minúsculas permite tratar BUSCA, Busca e busca como a mesma entrada. Essa conversão não remove automaticamente acentos nem iguala palavras flexionadas. Os termos ação e acoes, por exemplo, não se tornam iguais somente por ficarem em minúsculas. O comportamento precisa acompanhar o tratamento realmente implementado, para que a interface não prometa uma correspondência que a estrutura não oferece.
+
+Ao remover pontuação, substituir sinais por espaços evita juntar palavras que estavam separadas. Um texto como busca-texto pode produzir dois tokens, enquanto apagar o hífen sem deixar um separador formaria uma entrada diferente. Vírgulas, parênteses e quebras de linha também precisam ser considerados. A tokenização deve produzir unidades coerentes com o tipo de pesquisa que será oferecido.
+
+Tokens e vocabulário
+
+Um token é uma unidade obtida durante a separação do texto. Na abordagem simples baseada em palavras, repetições são contadas no total de tokens. Se dados aparece dez vezes, contribui dez vezes para esse total. Já o vocabulário contém termos distintos: nessa coleção, dados ocupa apenas uma entrada. Essa diferença explica por que a quantidade total de palavras pode ser maior do que a quantidade armazenada na Trie.
+
+As stopwords são termos removidos por uma lista definida para o projeto. Sua seleção depende da finalidade da busca. Artigos e preposições costumam aparecer em muitos documentos e podem contribuir pouco para distinguir assuntos. Entretanto, remover uma palavra impede que ela seja localizada pela consulta baseada no índice. A lista usada precisa ser conhecida para interpretar corretamente um resultado ausente.
+
+Variações e limites
+
+Stemming procura reduzir palavras a formas aproximadas de seus radicais. A lematização busca relacionar formas flexionadas a uma forma de referência. Essas técnicas podem ampliar as correspondências, mas também mudam o significado de uma consulta literal. Em um projeto introdutório, preservar as palavras tratadas pode ser uma escolha adequada quando o objetivo é demonstrar exatamente o que foi inserido nas estruturas.
+
+A identificação de expressões compostas é outro problema. Uma divisão simples por espaços separa banco de dados em unidades diferentes. Procurar a frase inteira exige considerar a ordem e possivelmente a posição dessas unidades, ou pesquisar diretamente uma sequência no texto original. Um índice que armazena somente a presença de termos por documento não descreve essas relações de posição.
+
+Conferência do resultado
+
+A verificação pode acompanhar uma frase curta desde o arquivo até os tokens mantidos. Depois, podemos conferir se cada termo aparece no vocabulário e se o índice aponta para o documento correto. Esses casos pequenos ajudam a compreender a regra, enquanto uma coleção maior permite observar mais variações. Os dois tamanhos de entrada têm utilidade, desde que a conclusão não ultrapasse o que os exemplos mostram.

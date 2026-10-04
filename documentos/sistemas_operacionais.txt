@@ -1,0 +1,31 @@
+Sistemas operacionais e administração de recursos
+
+Um sistema operacional organiza o acesso aos recursos de um equipamento e oferece serviços para a execução de programas. Ele participa do gerenciamento de processos, memória, arquivos e dispositivos. Essa organização permite que aplicações utilizem recursos por interfaces definidas, em vez de controlar diretamente todos os detalhes do equipamento. O funcionamento percebido depende da interação entre essas camadas e das tarefas executadas ao mesmo tempo.
+
+Processos e execução
+
+Um processo representa uma execução de programa com seu estado e os recursos associados. Duas execuções do mesmo programa podem manter dados diferentes na memória. Em um sistema de cadastro de palavras, abrir dois processos não faz com que suas Tries passem a compartilhar automaticamente as inserções realizadas. Esse compartilhamento exigiria uma forma específica de comunicação ou armazenamento comum.
+
+Uma thread representa um fluxo de execução dentro de um processo. A utilização de vários fluxos pode permitir realizar tarefas concorrentes, mas também exige coordenação quando eles acessam o mesmo estado. Alterar uma estrutura enquanto outra operação a consulta pode produzir problemas se a implementação não tratar essa interação. Por isso, acrescentar concorrência não é apenas repetir uma função em vários pontos.
+
+Escalonamento e medições
+
+O escalonador organiza o uso do processador entre tarefas que estão prontas para executar. Outros programas, serviços em segundo plano e operações do próprio sistema podem influenciar uma medição curta. Um tempo observado em determinada execução pode variar na tentativa seguinte sem que o algoritmo tenha sido alterado. Essa variação é especialmente perceptível quando a tarefa medida utiliza uma fração pequena de segundo.
+
+Para interpretar um experimento, precisamos definir qual intervalo está sendo medido. O tempo de execução de uma função é diferente do tempo desde a abertura de um programa até a apresentação de sua resposta. Leitura de arquivos, criação de estruturas e comunicação podem ser incluídas ou excluídas conforme a intenção da análise. O relatório deve explicar essa escolha para permitir uma comparação coerente.
+
+Memória e estruturas
+
+A memória mantém dados necessários durante a execução. Uma Trie cria nós e referências para representar os caminhos das palavras. Um índice invertido mantém chaves e conjuntos de documentos. Essas estruturas podem facilitar consultas, mas também utilizam espaço adicional em relação aos textos originais. O consumo depende da representação utilizada, da variedade dos termos e dos prefixos compartilhados.
+
+Quando um programa termina, seus dados mantidos apenas na memória deixam de estar disponíveis para a próxima execução. Persistir informações exige gravá-las em algum armazenamento e definir como serão recuperadas. Um projeto pode reconstruir estruturas derivadas a partir dos arquivos originais, evitando salvar o índice em disco. Entretanto, palavras inseridas manualmente durante a execução também precisam de uma estratégia própria se devem permanecer cadastradas.
+
+Arquivos e caminhos
+
+O sistema de arquivos organiza conteúdo em arquivos e diretórios. Um caminho relativo depende da pasta de trabalho utilizada para iniciar o programa. Um caminho construído a partir da localização do próprio projeto pode permitir encontrar os documentos mesmo quando a execução começa em outra pasta. Essa decisão reduz erros de leitura e deixa as instruções de uso mais previsíveis.
+
+Permissões e disponibilidade também afetam o acesso aos arquivos. Um documento pode estar presente e ainda não ser legível pelo processo. Uma operação pode falhar durante a leitura, ou o conteúdo pode utilizar uma codificação inesperada. Tratar essas situações permite informar o problema ao usuário sem apresentar estatísticas incompletas como se o processamento tivesse ocorrido normalmente.
+
+Recursos e limites
+
+Desempenho depende do conjunto de recursos e das operações realizadas. Ler vários documentos exige acesso ao armazenamento, enquanto consultas sobre um índice já preparado podem trabalhar principalmente com dados em memória. Essa diferença ajuda a explicar por que a preparação costuma ter um comportamento distinto das consultas sucessivas. Algoritmos eficientes contribuem para o resultado, mas não eliminam os custos das outras etapas do sistema.

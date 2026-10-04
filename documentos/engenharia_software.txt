@@ -7,3 +7,33 @@ Testes de software são essenciais para garantir a qualidade de um sistema. Test
 A escolha de estruturas de dados adequadas é uma decisão de projeto que impacta diretamente o desempenho e a escalabilidade de um sistema de software. Utilizar uma Trie para operações de prefixo, uma tabela hash para consultas por chave exata e um índice invertido para relacionar termos a documentos são exemplos de decisões arquiteturais que equilibram simplicidade de implementação e eficiência computacional.
 
 Documentação técnica, como relatórios de projeto e arquivos README, também compõe boas práticas de engenharia de software, pois permite que outras pessoas compreendam as decisões tomadas, executem o sistema corretamente e contribuam com futuras melhorias no código.
+
+Entendimento dos requisitos
+
+Um requisito descreve uma necessidade que a solução deve atender. Em um trabalho de busca textual, não basta afirmar que existe uma caixa de pesquisa. Precisamos definir se a consulta verifica palavras cadastradas, procura documentos por termo exato ou lista termos com determinado prefixo. Essa descrição orienta a implementação e permite conferir o resultado com critérios concretos, evitando interpretar operações diferentes como se fossem a mesma funcionalidade.
+
+Os requisitos funcionais tratam das ações oferecidas pelo sistema. Os requisitos de qualidade podem envolver organização, desempenho, clareza e facilidade de manutenção. Alguns detalhes também aparecem como restrições, como utilizar uma implementação própria de determinada estrutura. Ler essas condições antes de começar reduz o risco de construir uma solução visualmente pronta que não demonstra os conceitos solicitados.
+
+Responsabilidades dos módulos
+
+Uma função deve ter uma responsabilidade compreensível. Ler um arquivo, separar palavras e pesquisar um termo são tarefas relacionadas, mas não precisam ficar misturadas em um único bloco. Quando cada parte recebe uma entrada e devolve um resultado bem definido, conseguimos explicar o fluxo do programa sem acompanhar todos os detalhes ao mesmo tempo. Essa organização também permite reutilizar uma mesma estrutura em menus diferentes.
+
+O nome de uma função deve ajudar a prever o que ela faz. Um comentário é especialmente útil quando explica uma decisão que não fica evidente pelo código, como usar um conjunto para evitar documentos repetidos. Descrever linha por linha o que já está escrito pode tornar a leitura cansativa. A documentação deve acompanhar o comportamento real, principalmente quando uma alteração muda os dados processados ou os exemplos apresentados.
+
+Verificação do comportamento
+
+Casos de verificação precisam representar situações relevantes. Podemos consultar uma palavra presente em vários textos, uma palavra exclusiva de um documento, um prefixo que produz diversas sugestões e uma entrada que não existe. Também é importante observar diferenças de acentuação e formas flexionadas, porque o tratamento dessas variações depende das decisões do projeto. Cada caso deve ter um resultado esperado que possa ser conferido.
+
+A integração merece atenção própria. A Trie pode devolver corretamente os termos de um prefixo, mas a apresentação ainda pode associá-los aos arquivos errados. A interface pode mostrar dados antigos se o índice não tiver sido reconstruído depois de uma mudança nos documentos. Por isso, a verificação deve acompanhar o caminho completo da leitura até a resposta, sem limitar a análise à aparência da tela.
+
+Evolução e controle de mudanças
+
+Uma alteração pequena deve preservar as partes que não fazem parte do pedido. Trocar a fonte de uma interface não deveria modificar a tokenização dos textos. Acrescentar documentos não deveria exigir escrever seus nomes dentro da rotina de leitura. Essa separação facilita a revisão e permite explicar o efeito de cada mudança com mais segurança, especialmente em projetos desenvolvidos por um grupo.
+
+O controle de versão registra a evolução dos arquivos e ajuda a comparar implementações. Alterações agrupadas por responsabilidade são mais fáceis de revisar do que um conjunto que mistura dados, estrutura e apresentação sem relação clara. Quando uma decisão é desfeita, o histórico também ajuda a recuperar a versão anterior e compreender por que ela foi escolhida.
+
+Entrega e apresentação
+
+A apresentação deve mostrar o funcionamento e explicar as decisões principais. Vale acompanhar uma consulta desde a entrada até os termos localizados e os documentos recuperados. As estatísticas ajudam a descrever a base utilizada, enquanto a análise de complexidade explica como o custo das operações se relaciona com o tamanho da entrada. Uma demonstração organizada permite que o grupo mostre conhecimento sobre o código que entregou.
+
+O relatório e as instruções de execução fazem parte dessa entrega. Se o documento menciona uma quantidade de palavras que já mudou, a explicação fica desatualizada. Manter exemplos, resultados e arquivos de entrada coerentes evita confusão durante a avaliação e permite que outra pessoa repita as consultas nas mesmas condições gerais.

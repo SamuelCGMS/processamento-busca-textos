@@ -1,0 +1,31 @@
+Segurança da informação e proteção dos dados
+
+A segurança da informação procura preservar propriedades importantes dos dados e dos serviços que os utilizam. Confidencialidade trata do acesso por pessoas ou processos autorizados. Integridade envolve a preservação do conteúdo e a identificação de alterações indevidas. Disponibilidade considera a possibilidade de utilizar a informação quando necessário. Essas propriedades se relacionam, mas exigem medidas diferentes conforme o ambiente e o tipo de aplicação.
+
+Identidade e autorização
+
+Autenticação verifica uma identidade apresentada ao sistema. Autorização define quais operações essa identidade pode realizar. Entrar com uma conta válida não significa receber acesso a todos os documentos disponíveis. Um sistema precisa associar as permissões às necessidades de cada função e conferir essas regras nas operações relevantes, incluindo consultas que podem revelar informações sensíveis.
+
+Senhas são um dos mecanismos de autenticação, mas precisam ser tratadas de forma apropriada. Armazenar uma senha como texto legível facilita sua exposição caso os registros sejam acessados indevidamente. A proteção envolve técnicas próprias para verificação de senhas, além de regras sobre recuperação e uso das contas. O projeto de uma aplicação deve evitar improvisar esses mecanismos quando trabalha com dados reais de usuários.
+
+Tratamento das entradas
+
+Uma entrada recebida de uma interface não deve ser considerada confiável apenas porque veio de um campo conhecido. O programa precisa verificar o formato esperado, os limites de tamanho e as operações permitidas. Na inserção de palavras, por exemplo, a aplicação pode exigir uma entrada não vazia e distinguir uma palavra de uma frase. Essa validação melhora a previsibilidade do comportamento e ajuda a explicar quais dados a estrutura aceita.
+
+Ao apresentar uma palavra pesquisada, a interface deve tratá-la como conteúdo textual. Interpretar uma entrada como código de página pode produzir comportamentos indesejados. Separar dados de instruções é um cuidado que aparece em diferentes contextos, como páginas web, consultas a bancos e execução de comandos. A escolha das operações utilizadas para renderizar e processar a entrada faz parte dessa proteção.
+
+Comunicação e armazenamento
+
+A criptografia pode proteger informações durante a transmissão ou o armazenamento, dependendo do mecanismo utilizado e da gestão das chaves. Essa proteção não elimina a necessidade de controlar o acesso aos dispositivos e às aplicações. Um conteúdo pode estar protegido durante o transporte e ainda ser exposto por uma interface que apresenta registros para um usuário sem a permissão adequada.
+
+Cópias de segurança, registros de eventos e procedimentos de recuperação ajudam a lidar com falhas e alterações indevidas. Os registros devem fornecer informação suficiente para investigação sem guardar dados sensíveis desnecessariamente. A retenção também precisa ser planejada, pois manter tudo indefinidamente aumenta o volume de informação que precisa ser protegido.
+
+Coleções de documentos
+
+Um mecanismo de busca torna conteúdos mais fáceis de localizar. Essa facilidade pode revelar informações que antes eram difíceis de encontrar manualmente. Em uma base real, a indexação deve respeitar as permissões dos documentos e o contexto de uso. Não basta proteger a abertura do arquivo se o resultado da busca já mostra termos ou trechos que o usuário não deveria acessar.
+
+No ambiente de demonstração, textos didáticos permitem estudar o funcionamento sem incluir informações pessoais ou registros internos. A base pode ter variedade de assuntos, acentos e palavras compartilhadas entre arquivos. Essa escolha ajuda a testar a recuperação de informação sem exigir mecanismos adicionais para classificar dados reais ou administrar permissões de diferentes usuários.
+
+Organização dos cuidados
+
+A segurança depende de medidas combinadas e do comportamento das pessoas que utilizam o sistema. Atualizações, revisão de permissões e conhecimento sobre mensagens suspeitas contribuem para reduzir problemas. Cada medida deve responder a uma necessidade concreta. Acrescentar termos técnicos a uma interface não substitui a definição das operações permitidas nem a verificação de como os dados são recebidos e apresentados.

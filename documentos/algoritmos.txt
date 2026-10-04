@@ -7,3 +7,27 @@ A Trie, também chamada de árvore de prefixos, é uma estrutura em que cada cam
 Algoritmos de ordenação também são fundamentais na disciplina de estruturas de dados. O quicksort e o mergesort possuem complexidade média O(n log n), superando algoritmos mais simples como bubble sort e insertion sort, cuja complexidade é O(n²) no pior caso. A escolha do algoritmo adequado depende do tamanho da entrada, da distribuição dos dados e das restrições de memória disponíveis.
 
 Outro tópico relevante é a análise de complexidade de espaço, que mede a quantidade de memória adicional utilizada por um algoritmo além da entrada original. Algoritmos recursivos, por exemplo, podem exigir espaço proporcional à profundidade da recursão, o que deve ser considerado ao projetar soluções para grandes volumes de dados, como ocorre no processamento de textos e na construção de índices invertidos utilizados em mecanismos de busca.
+
+Entrada, saída e correção
+
+Antes de escolher um algoritmo, precisamos definir quais entradas serão aceitas e qual resultado será considerado correto. Uma busca pode receber uma palavra completa, um prefixo ou uma sequência de caracteres. Essas entradas parecem semelhantes, mas representam problemas diferentes. Procurar o termo rede não deve produzir automaticamente o mesmo resultado que procurar o prefixo red. Na consulta exata, o termo precisa estar no vocabulário; na consulta por prefixo, outras palavras podem ser recuperadas a partir do mesmo caminho inicial.
+
+A correção pode ser verificada com casos pequenos cujo resultado conhecemos. Se uma lista contém cinco elementos, conseguimos conferir manualmente se a ordenação ficou correta. Da mesma forma, uma coleção de textos permite escolher palavras presentes em um arquivo, termos compartilhados por vários arquivos e entradas ausentes. Quando o resultado esperado está claro, fica mais fácil perceber se o erro aconteceu na leitura, no tratamento da entrada ou na estrutura utilizada para consultar os dados.
+
+Repetição e crescimento da entrada
+
+Uma operação rápida em uma lista curta pode ficar cara quando a quantidade de elementos aumenta. Por isso, medir apenas uma execução não é suficiente para concluir que um algoritmo será eficiente em qualquer situação. Também precisamos observar quantas operações ele realiza e como esse número muda com o crescimento da entrada. A notação assintótica ajuda a separar essa análise de fatores particulares, como o processador utilizado ou outros programas abertos durante a medição.
+
+Em buscas sobre textos, o tamanho da palavra e a quantidade de respostas também importam. Um prefixo curto pode alcançar muitos ramos da árvore, enquanto um prefixo mais específico reduz as sugestões. Mesmo que o caminho inicial tenha poucas letras, recuperar e ordenar centenas de palavras exige trabalho adicional. O custo de listar os documentos associados a cada termo deve ser considerado junto com o custo de localizar o termo na estrutura de dados.
+
+Ordenação e estabilidade
+
+Ordenar resultados facilita a apresentação e permite comparar execuções. Quando nomes de arquivos aparecem em ordem alfabética, o usuário consegue encontrar um documento com mais facilidade. Entretanto, essa organização possui um custo próprio. Uma consulta pode localizar rapidamente um conjunto de arquivos e ainda precisar ordenar seus nomes antes de devolver a resposta. Confundir essas duas etapas pode levar a uma explicação incompleta do tempo total observado.
+
+Um algoritmo de ordenação é estável quando mantém a ordem relativa de elementos com a mesma chave. Essa propriedade pode ser importante ao organizar registros por mais de um critério. Em uma lista de alunos, por exemplo, podemos querer preservar uma ordenação anterior por nome ao ordenar os registros por turma. Já em um conjunto de nomes de arquivos distintos, a estabilidade pode ter menos importância do que a clareza da saída e a simplicidade da implementação.
+
+Estratégias de resolução
+
+Dividir um problema em partes menores é uma estratégia comum. O mergesort separa a entrada, ordena as partes e combina os resultados. A programação dinâmica armazena soluções de subproblemas para evitar cálculos repetidos. Algoritmos gulosos escolhem uma alternativa local a cada etapa; essa escolha precisa ser justificada, pois uma decisão aparentemente boa nem sempre leva ao melhor resultado global.
+
+Na prática, a solução adequada depende das operações mais frequentes. Se os documentos são preparados uma vez e consultados muitas vezes, pode valer a pena gastar mais tempo na construção de um índice para reduzir o trabalho das consultas seguintes. Se a entrada muda constantemente, também precisamos considerar o custo de atualizar as estruturas. Comparar alternativas exige olhar para esse conjunto de tarefas, incluindo preparação, busca, manutenção e uso de memória.

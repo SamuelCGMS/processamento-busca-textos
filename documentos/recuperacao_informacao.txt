@@ -1,0 +1,31 @@
+Recuperação de informação em coleções de documentos
+
+Um sistema de recuperação de informação procura localizar materiais relacionados à necessidade de um usuário. Em uma coleção pequena, uma pessoa pode abrir os arquivos e procurar manualmente uma palavra. Quando a quantidade de textos aumenta ou as consultas se repetem, organizar um índice permite evitar a releitura integral de cada documento. Essa preparação cria um caminho entre o termo pesquisado e os arquivos que podem responder à consulta.
+
+Da coleção ao índice
+
+O processamento inicial identifica os documentos e separa os termos considerados úteis. Cada arquivo recebe uma identificação que permite relacionar o conteúdo à sua origem. O índice invertido organiza os termos como chaves e guarda, para cada chave, os documentos associados. Assim, uma mesma palavra pode apontar para vários arquivos, e um mesmo arquivo pode aparecer nas listas de muitas palavras.
+
+Uma lista de ocorrências pode guardar apenas a identificação dos documentos ou incluir detalhes adicionais. Frequência, posição e outras informações permitem consultas mais elaboradas, mas exigem mais armazenamento e processamento. A representação deve acompanhar as funcionalidades previstas. Se o objetivo é informar quais documentos contêm uma palavra, um conjunto de nomes pode atender à necessidade sem registrar todos os trechos em que ela aparece.
+
+Tipos de correspondência
+
+Na busca exata, a consulta é utilizada para localizar um termo específico no vocabulário. Uma entrada ausente produz um conjunto vazio. Na busca por prefixo, a Trie recupera termos que começam com as letras informadas, e o índice é consultado para cada resultado. Essa combinação permite encontrar documentos associados a várias palavras sem percorrer o vocabulário inteiro para comparar cada início de palavra.
+
+Os resultados dessas operações não representam, necessariamente, uma ordem de relevância. Ordenar arquivos alfabeticamente facilita a leitura, mas não informa qual documento responde melhor à intenção do usuário. Para criar uma classificação por relevância, seria necessário definir critérios e guardar as informações exigidas por eles. A interface deve deixar clara a diferença entre localizar correspondências e recomendar uma resposta.
+
+Precisão e abrangência
+
+Uma consulta muito ampla pode devolver vários materiais e exigir mais tempo de leitura. Uma consulta específica pode reduzir a lista, mas também deixar de recuperar textos úteis que usam outras palavras. Esse compromisso aparece nas medidas de precisão e revocação, que dependem de uma definição dos documentos relevantes para uma necessidade. Sem esse conjunto de referência, não basta observar a quantidade de respostas para afirmar que o sistema encontrou tudo o que deveria.
+
+Sinônimos, variações de escrita e formas flexionadas tornam o problema mais complexo. Um mecanismo literal pode não associar termos relacionados semanticamente. Essa limitação não significa que a estrutura falhou: ela pode ter executado corretamente uma regra de correspondência mais restrita. A análise deve distinguir a implementação da consulta das funcionalidades adicionais que ainda não fazem parte da solução.
+
+Preparação e uso repetido
+
+Construir o índice tem um custo inicial que pode ser compensado por consultas sucessivas. O programa lê e trata os textos uma vez, monta as estruturas e utiliza o resultado enquanto a execução permanece ativa. Quando a coleção muda, o índice precisa refletir a alteração. Uma implementação simples pode reconstruí-lo na próxima inicialização; outras soluções oferecem atualizações específicas para arquivos novos, modificados ou removidos.
+
+Essa distinção ajuda a interpretar as estatísticas. O tempo de construção descreve uma etapa diferente do tempo de consulta. Um termo com poucos documentos associados pode produzir uma resposta curta, enquanto um prefixo amplo exige reunir muitas palavras e seus arquivos. A quantidade de resultados influencia o trabalho realizado depois que a entrada inicial é localizada.
+
+Apresentação dos documentos
+
+Um resultado útil identifica o arquivo e mostra por que ele foi recuperado. Listar os termos encontrados permite relacionar a consulta ao conteúdo sem inventar trechos ou frequências que o índice não guarda. Quando o mesmo documento corresponde a várias sugestões, reuni-lo em uma única entrada evita duplicação visual e facilita a leitura. A apresentação deve respeitar as informações realmente disponíveis nas estruturas.

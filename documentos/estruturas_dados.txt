@@ -1,0 +1,31 @@
+Estruturas de dados e organização da informação
+
+Uma estrutura de dados define como os elementos são representados e quais operações podem ser realizadas sobre eles. A escolha precisa acompanhar o problema. Uma aplicação que insere registros no final de uma sequência tem necessidades diferentes de um sistema que localiza uma chave muitas vezes. Também precisamos considerar a quantidade de elementos, a frequência das alterações e o espaço disponível para manter a estrutura.
+
+Listas e vetores
+
+Um vetor organiza elementos em posições e permite acessar diretamente um índice válido. Encontrar um valor sem conhecer sua posição pode exigir examinar vários elementos. A inserção no meio de uma sequência também pode demandar deslocamentos, dependendo da implementação. Essas diferenças mostram por que uma operação eficiente não torna automaticamente todas as operações da estrutura igualmente eficientes.
+
+Uma lista encadeada liga seus elementos por referências. Ela pode permitir alterações locais sem deslocar todos os valores seguintes, mas acessar uma posição normalmente exige percorrer os elementos anteriores. Além dos valores armazenados, as referências consomem memória. Comparar uma lista com um vetor exige observar esse conjunto de custos e as operações usadas pela aplicação.
+
+Pilhas e filas
+
+Uma pilha segue a regra de retirar primeiro o elemento colocado por último. Essa organização aparece no acompanhamento de chamadas de funções e em operações de desfazer. Uma fila mantém a ordem de chegada para a retirada, sendo útil em processamento de solicitações e execução de tarefas. Em ambos os casos, conhecer a ordem esperada ajuda a escolher operações simples e a evitar alterações que violem o comportamento da estrutura.
+
+Uma fila de prioridade utiliza um critério adicional para escolher o próximo elemento. A ordem de chegada pode deixar de ser o fator principal, porque uma tarefa com maior prioridade precisa ser atendida antes. Uma implementação comum utiliza um heap, que organiza os elementos de maneira apropriada para consultar e remover uma das prioridades extremas. Um heap não é, por essa razão, uma lista totalmente ordenada.
+
+Dicionários e conjuntos
+
+Um dicionário associa uma chave a um valor. Em um índice invertido, a palavra funciona como chave e o valor representa os documentos associados. Um conjunto guarda elementos distintos e evita registrar o mesmo item repetidamente. Essa combinação é útil quando um termo aparece várias vezes dentro de um único arquivo, pois a consulta quer informar a presença do arquivo sem duplicá-lo.
+
+Estruturas baseadas em hash procuram reduzir o trabalho de localização por chave. Entretanto, o custo de preparar a chave, calcular sua representação e produzir a resposta também precisa ser considerado. Uma chave longa pode exigir mais trabalho do que uma curta. Se o valor associado contém muitos documentos, listar esses documentos acrescenta operações à consulta.
+
+Árvores e caminhos compartilhados
+
+Uma árvore organiza elementos por relações entre nós. Algumas árvores procuram manter a altura controlada para limitar o comprimento dos caminhos. A Trie utiliza caracteres para representar palavras e compartilha os caminhos correspondentes aos prefixos comuns. Assim, a forma de organizar os dados depende das informações que precisam ser recuperadas, e não apenas da quantidade de registros.
+
+O marcador de fim de palavra permite distinguir uma entrada completa de um trecho inicial. Um caminho pode representar um prefixo válido sem representar uma palavra cadastrada. Ao buscar sugestões, a estrutura precisa visitar os descendentes e recuperar as entradas completas alcançáveis. Esse comportamento explica por que a busca exata e a listagem por prefixo usam caminhos relacionados, mas não devolvem o mesmo tipo de resultado.
+
+Critérios de escolha
+
+Além do tempo, devemos observar o consumo de memória e a clareza da implementação. Uma solução difícil de explicar pode trazer custos de manutenção desnecessários para um projeto pequeno. Reutilizar uma estrutura adequada e organizar suas operações em funções compreensíveis ajuda a manter a solução consistente. Algoritmos e estruturas trabalham juntos: mudar a representação dos dados pode simplificar uma operação e tornar outra mais cara.

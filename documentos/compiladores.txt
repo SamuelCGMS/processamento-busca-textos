@@ -1,0 +1,33 @@
+Compiladores e transformação de programas
+
+Um compilador transforma um programa escrito em uma linguagem de origem em outra representação, conforme as regras da linguagem e o destino escolhido. Esse processo pode envolver várias etapas, como leitura dos caracteres, identificação de unidades, análise da estrutura e geração de uma saída. Separar essas etapas ajuda a localizar erros e permite trabalhar com representações mais adequadas a cada tarefa.
+
+Análise léxica
+
+A análise léxica identifica unidades como nomes, palavras reservadas, operadores e valores literais. Essas unidades são chamadas de tokens, mas sua definição depende da linguagem analisada. Um identificador pode incluir caracteres permitidos por regras específicas, enquanto um número ou uma cadeia de caracteres possui outra forma. A tokenização de um compilador, portanto, não precisa ser igual à divisão simples de um documento em palavras.
+
+Espaços e comentários podem ser tratados de maneira própria nessa etapa. Um sinal de pontuação pode ter significado importante para a linguagem, como delimitar uma expressão ou separar argumentos. Remover todos os sinais indiscriminadamente alteraria o programa. Essa diferença mostra que uma mesma ideia de processamento textual deve ser adaptada ao problema que está sendo resolvido.
+
+Análise sintática
+
+A análise sintática verifica se a sequência de tokens segue as regras de formação da linguagem. Uma expressão pode ter todos os tokens reconhecidos e ainda estar organizada de forma inválida. A árvore sintática representa relações entre partes do programa e permite acompanhar essa organização. Seus nós podem descrever operações, chamadas e blocos, em vez de representar os caracteres de palavras como ocorre em uma Trie.
+
+Mensagens de erro precisam ajudar a localizar o problema encontrado. Indicar um símbolo inesperado ou uma construção incompleta pode ser mais útil do que informar apenas que a entrada é inválida. A qualidade dessa mensagem depende da informação preservada durante as etapas anteriores, incluindo posições ou linhas quando essas referências fazem parte da representação utilizada.
+
+Símbolos e significado
+
+A tabela de símbolos registra informações sobre identificadores, como nomes declarados, categorias e escopos. Uma mesma sequência de caracteres pode representar itens diferentes conforme a região do programa. Associar uma chave a essas informações permite consultar declarações durante a análise. Dicionários e outras estruturas de busca podem apoiar esse trabalho, mas precisam ser organizados de acordo com as regras da linguagem.
+
+A análise semântica verifica condições que vão além da forma da expressão. Ela pode conferir se um nome foi declarado ou se uma operação utiliza tipos compatíveis. Nem todo programa sintaticamente correto possui significado válido pelas regras adotadas. Essa separação entre forma e significado é importante para compreender por que diferentes etapas podem rejeitar uma entrada por motivos distintos.
+
+Representações e otimização
+
+Uma representação intermediária pode facilitar transformações antes da geração da saída final. O compilador pode identificar cálculos redundantes ou simplificar expressões quando isso preserva o comportamento previsto. Uma otimização precisa considerar as regras da linguagem e os efeitos das operações. Reduzir a quantidade de instruções não é suficiente se a transformação muda o resultado do programa.
+
+Algoritmos utilizados nessas etapas possuem custos de tempo e memória. Uma tabela de símbolos grande pode exigir muitas consultas, e a análise de uma árvore pode visitar vários nós. A escolha das estruturas influencia o trabalho realizado, assim como acontece na construção de vocabulários e índices de documentos. Avaliar a complexidade ajuda a compreender o crescimento desses custos com a entrada.
+
+Relação com ferramentas de programação
+
+Ambientes de desenvolvimento utilizam informações sobre nomes e estruturas para oferecer sugestões, destacar trechos e indicar possíveis problemas. Um autocomplete pode buscar identificadores por prefixo e organizar a lista apresentada. Entretanto, sugerir apenas nomes cadastrados é diferente de compreender quais nomes são válidos em determinado contexto. Essa diferença permite distinguir um exercício de Trie de uma ferramenta completa de análise de programas.
+
+Estudar compiladores também ajuda a perceber a importância de preservar informações durante o processamento. Um mecanismo que precisa mostrar a posição de um termo deve registrá-la, enquanto outro pode guardar somente a presença do documento. A representação escolhida define quais respostas podem ser produzidas mais tarde, e acrescentar uma funcionalidade pode exigir mudar os dados armazenados em etapas anteriores.

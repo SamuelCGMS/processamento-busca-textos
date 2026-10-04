@@ -1,0 +1,33 @@
+Sistemas distribuídos e coordenação entre componentes
+
+Um sistema distribuído utiliza componentes que executam em processos ou equipamentos diferentes e se comunicam para realizar uma tarefa. A distribuição pode permitir dividir trabalho e atender necessidades de disponibilidade, mas acrescenta situações que não aparecem da mesma forma em uma operação isolada na memória. Mensagens podem atrasar, componentes podem ficar indisponíveis e observações feitas em momentos diferentes podem representar estados diferentes.
+
+Comunicação e contratos
+
+Uma interface entre componentes precisa definir quais solicitações serão aceitas e como as respostas serão representadas. Uma consulta de documentos pode enviar um modo de busca e um termo, recebendo uma lista de arquivos ou um conjunto de termos com seus documentos. Quando esse formato fica claro, a apresentação pode utilizar os resultados sem reproduzir as regras internas da estrutura de dados.
+
+Os contratos também incluem respostas para entradas inválidas e falhas de processamento. O componente que faz a solicitação precisa distinguir ausência de resultados de indisponibilidade do serviço. Mostrar uma lista vazia quando ocorreu um erro pode levar o usuário a acreditar que o termo não existe. Essa distinção ajuda a manter a interpretação dos resultados correta mesmo quando a comunicação não termina como esperado.
+
+Estado e atualização
+
+Manter uma informação em diferentes lugares exige definir como as alterações serão propagadas. Um índice pode refletir uma versão anterior da coleção se os arquivos forem modificados sem uma reconstrução. Um cache pode conservar uma resposta que já mudou na origem. Essas situações envolvem a relação entre o estado armazenado e o momento da consulta, não apenas a velocidade de localizar uma chave.
+
+Uma implementação simples pode processar a coleção durante a inicialização e usar o índice enquanto o processo permanece ativo. Nesse caso, a documentação deve informar que novos documentos entram na próxima execução. Atualização imediata exige um mecanismo adicional de observação ou uma operação específica de reconstrução. O importante é que a regra adotada seja compreensível e corresponda ao comportamento observado.
+
+Repetições e resultados
+
+Uma solicitação pode ser repetida quando a resposta não chega no intervalo esperado. Se a operação produz alterações, a repetição precisa ser considerada para evitar efeitos duplicados. Em um cadastro mantido por uma Trie, inserir novamente uma palavra já existente não deve criar duas entradas distintas. Essa propriedade pode ser verificada pela quantidade de palavras e pela lista retornada na consulta por prefixo.
+
+Nem toda operação possui o mesmo comportamento diante de uma repetição. Consultar uma palavra normalmente não modifica a base. Registrar um evento ou acrescentar um item a uma sequência pode ter efeitos diferentes. Entender essa diferença ajuda a escolher formas de confirmação e recuperação adequadas, evitando aplicar a mesma regra a tarefas que representam mudanças distintas.
+
+Escala e divisão de trabalho
+
+Uma coleção grande pode ser dividida entre componentes, mas a divisão exige combinar respostas e acompanhar quais documentos pertencem a cada parte. O custo de comunicação e de reunião dos resultados também participa do tempo final. Executar etapas em paralelo pode reduzir um intervalo, mas não garante ganho se a tarefa for pequena ou se a coordenação consumir grande parte dos recursos.
+
+A medição deve refletir a operação que queremos analisar. O acesso interno a uma chave, a recuperação de todos os documentos e a resposta completa ao usuário são intervalos diferentes. Comparar esses tempos sem explicar seus limites pode produzir uma interpretação incorreta do desempenho. A quantidade de resultados e o volume das mensagens também devem acompanhar a análise.
+
+Demonstração e limites do projeto
+
+Uma aplicação local com navegador e servidor permite observar a separação entre interface e regras de consulta. Ela não precisa simular uma infraestrutura grande para mostrar essa divisão. O servidor prepara as estruturas e responde às solicitações, enquanto a interface oferece os campos, apresenta os arquivos e mostra os tempos recebidos. Essa organização facilita explicar qual parte realizou cada operação.
+
+Na apresentação, podemos mostrar uma consulta bem-sucedida, uma entrada ausente e a diferença entre dados iniciais e alterações feitas durante a sessão. Também é importante reconhecer que essa demonstração não comprova comportamento sob grande carga ou falhas de vários equipamentos. O projeto apresenta os conceitos previstos e oferece uma base para discutir quais mecanismos seriam necessários em uma solução mais ampla.

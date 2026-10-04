@@ -7,3 +7,33 @@ Roteadores utilizam tabelas de roteamento para decidir o melhor caminho que um p
 A segurança em redes envolve conceitos como firewalls, criptografia de dados em trânsito e sistemas de detecção de intrusão. Esses mecanismos frequentemente utilizam estruturas de busca eficientes, como tabelas hash e árvores de decisão, para identificar rapidamente padrões suspeitos em grandes volumes de tráfego de rede.
 
 O crescimento da internet das coisas trouxe um aumento expressivo na quantidade de dispositivos conectados, exigindo protocolos mais leves e eficientes, além de algoritmos de processamento distribuído capazes de lidar com grandes volumes de dados gerados continuamente por sensores e demais dispositivos conectados à rede.
+
+Endereçamento e resolução de nomes
+
+Uma comunicação precisa identificar os participantes e o serviço desejado. Um endereço de rede ajuda a localizar uma interface, enquanto uma porta permite distinguir serviços executados no mesmo equipamento. Nomes de domínio facilitam o uso por pessoas, mas precisam ser relacionados aos endereços usados na comunicação. Essa tradução é realizada por um sistema de resolução de nomes, que possui suas próprias regras de consulta e armazenamento temporário de respostas.
+
+O armazenamento em cache pode reduzir o número de consultas repetidas e melhorar a resposta percebida pelo usuário. Entretanto, uma informação guardada por algum tempo pode não refletir imediatamente uma alteração recente. Quando investigamos uma falha de acesso, precisamos distinguir problemas de resolução de nomes, conexão com o destino e comportamento da aplicação. Essas etapas formam um caminho, e um erro em qualquer uma delas pode impedir o resultado esperado.
+
+Aplicações e mensagens
+
+Uma aplicação de busca pode oferecer uma interface no navegador e consultar estruturas mantidas por um servidor. O navegador envia uma solicitação com o termo pesquisado, e o servidor devolve uma resposta contendo resultados e estatísticas. Esse intercâmbio envolve formatação da mensagem, transporte e atualização da tela. O tempo medido apenas dentro da função de busca não representa todas essas etapas.
+
+O protocolo HTTP organiza a comunicação por requisições e respostas. Métodos diferentes expressam operações como obter informação ou enviar conteúdo para processamento. Códigos de resposta ajudam a indicar se uma solicitação foi atendida ou se houve algum problema. Uma mensagem bem formada também informa como o conteúdo deve ser interpretado, permitindo transportar texto, arquivos ou dados estruturados.
+
+Latência e capacidade
+
+Latência é o intervalo associado ao percurso de uma operação de comunicação. A capacidade de transmissão descreve quanto conteúdo pode ser transportado em determinado período. Uma rede pode transportar grandes volumes e ainda apresentar atraso perceptível para operações curtas. O tempo final também depende de filas, processamento nos equipamentos e quantidade de mensagens necessárias para concluir a tarefa.
+
+Ao comparar uma consulta executada no terminal com a mesma consulta feita pelo navegador, precisamos considerar o trecho medido. As estruturas internas podem ser iguais, mas a interface web acrescenta comunicação e apresentação. Para uma análise correta, o programa deve informar o que o tempo inclui. Misturar durações de etapas diferentes pode produzir comparações pouco úteis para explicar a eficiência do algoritmo.
+
+Falhas e diagnóstico
+
+Problemas de comunicação podem ser intermitentes. Uma conexão que funcionou em determinado momento pode falhar durante outra tentativa por perda de pacotes, indisponibilidade do serviço ou mudança de configuração. Registrar o horário e a etapa em que a falha ocorreu ajuda a organizar o diagnóstico. Também é útil repetir a observação em condições conhecidas, sem mudar várias configurações ao mesmo tempo.
+
+Em um ambiente local, o endereço de retorno permite acessar serviços no próprio equipamento. Isso é adequado para demonstrar uma aplicação sem depender de uma conexão externa. Ainda assim, o processo responsável pelo serviço precisa estar em execução, e a porta utilizada deve estar disponível. Abrir uma página não substitui a verificação de que o servidor respondeu corretamente à consulta realizada.
+
+Uso responsável dos recursos
+
+Uma aplicação não deve continuar enviando solicitações que já perderam utilidade. Quando o usuário digita rapidamente uma palavra, consultas antigas podem ser substituídas por uma entrada mais recente. Agrupar mudanças próximas e descartar respostas desatualizadas reduz trabalho desnecessário e evita mostrar resultados de um termo que já foi alterado.
+
+Esses cuidados se relacionam à organização de sistemas distribuídos, mas também aparecem em uma interface local simples. A experiência percebida depende da combinação entre algoritmos, comunicação e apresentação. Entender o papel de cada etapa permite explicar por que uma consulta rápida na memória ainda pode exigir outras operações antes de aparecer na tela.
