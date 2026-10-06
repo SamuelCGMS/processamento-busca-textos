@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from indice_invertido import consultar_palavra_exata, consultar_por_prefixo
-from main import SistemaDeBusca
+from parte2_busca import SistemaDeBusca
 from parte1_autocomplete import montar_trie_inicial
 
 

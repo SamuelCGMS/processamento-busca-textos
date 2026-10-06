@@ -29,7 +29,7 @@ escolher sair.
 ### Parte II — Busca nos documentos
 
 ```bash
-python main.py
+python parte2_busca.py
 ```
 
 O programa lê os arquivos da pasta `documentos/` e abre um menu para buscar
@@ -64,7 +64,7 @@ processamento-busca-textos/
 ├── preprocessamento.py     # separação das palavras e remoção de stopwords
 ├── indice_invertido.py     # índice e consultas nos documentos
 ├── parte1_autocomplete.py  # menu da Parte I
-├── main.py                 # menu da Parte II
+├── parte2_busca.py         # menu da Parte II
 ├── servidor.py             # servidor local da interface
 ├── palavras_iniciais.txt   # palavras iniciais da Parte I
 ├── stopwords.txt           # palavras removidas no pré-processamento
