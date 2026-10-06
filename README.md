@@ -9,8 +9,9 @@ a análise de complexidade.
 
 ## Como executar
 
-É necessário ter **Python 3.8 ou superior**. Os programas usam a biblioteca
-padrão do Python, sem instalação de pacotes adicionais.
+É necessário ter **Python 3.9 ou superior**. Os menus de terminal usam apenas
+a biblioteca padrão. A interface web também usa Flask para receber os pedidos
+do navegador; a Trie e o índice invertido continuam implementados por nós.
 
 Depois de extrair o ZIP, abra um terminal na pasta `processamento-busca-textos`,
 onde estão este README e os arquivos Python. No Windows, você também pode
@@ -37,6 +38,14 @@ por palavra exata ou prefixo, listar os documentos e consultar as estatísticas.
 O tempo de cada busca aparece junto ao resultado.
 
 ### Interface web
+
+Antes da primeira execução da web, instale a dependência:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Depois, inicie o servidor:
 
 ```bash
 python servidor.py
@@ -65,7 +74,8 @@ processamento-busca-textos/
 ├── indice_invertido.py     # índice e consultas nos documentos
 ├── parte1_autocomplete.py  # menu da Parte I
 ├── parte2_busca.py         # menu da Parte II
-├── servidor.py             # servidor local da interface
+├── servidor.py             # servidor Flask da interface
+├── requirements.txt        # dependência da interface web
 ├── palavras_iniciais.txt   # palavras iniciais da Parte I
 ├── stopwords.txt           # palavras removidas no pré-processamento
 ├── README.md
