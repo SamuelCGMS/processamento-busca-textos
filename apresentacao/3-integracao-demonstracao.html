@@ -1,0 +1,188 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Integração e demonstração — Roteiro de apresentação</title><style>*{box-sizing:border-box}body{margin:0;background:#fafafa;color:#24262d;font:16px/1.65 "Segoe UI",Arial,sans-serif}header,main,footer{max-width:1160px;margin:auto;padding:24px 32px}header{padding-top:36px}.top{display:flex;gap:16px;justify-content:space-between;align-items:center}small,.source{color:#686d78}h1{font-size:32px;line-height:1.2;margin:18px 0 8px}h2{font-size:24px;line-height:1.3;margin-top:0}h3{font-size:16px;margin:0 0 8px}.topics{display:flex;gap:8px;flex-wrap:wrap}.topics a{color:#485372;font-size:14px;text-decoration:none;padding:5px 9px;border-radius:6px}.topics a[aria-current]{background:#eef0fa}.tabs{display:flex;gap:6px;overflow:auto;border-bottom:1px solid #e1e3e8;margin-bottom:24px;padding:0 0 8px}button{font:inherit;cursor:pointer;border:0;border-radius:7px;background:transparent;padding:10px 16px;color:#555d6c;white-space:nowrap}button[aria-selected=true],.next{background:#304280;color:white}button:focus-visible,a:focus-visible{outline:3px solid #6377b5;outline-offset:3px}[hidden]{display:none!important}.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}.code,.talk{background:white;border:1px solid #e1e3e8;border-radius:12px;padding:22px;min-width:0}.talk{border-top:4px solid #304280}.talk p{margin:10px 0 18px}.source{display:block;font-size:13px;margin:0 0 6px}pre{margin:0 0 22px;padding:16px;background:#f8f9fb;border-radius:8px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 Consolas,monospace;tab-size:4}p{margin:8px 0}.note{font-size:14px;color:#555d6c;border-left:3px solid #c4cadc;padding:8px 12px;margin-top:18px;background:#f7f8fa}li{margin:9px 0}.controls{display:flex;justify-content:space-between;margin-top:22px;align-items:center;gap:10px}.meta{font-size:13px;color:#686d78}footer{font-size:13px;color:#686d78}a{color:#304280}@media(max-width:760px){header,main,footer{padding:20px}.grid{grid-template-columns:1fr}.talk{order:-1}h1{font-size:27px}.top{align-items:start;flex-direction:column}}@media print{.tabs,.controls,.topics{display:none}section[hidden]{display:block!important}section{break-before:page}.grid{display:block}.code,.talk{border:0}pre{white-space:pre-wrap}header{padding:0}}.reading-options{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin:0 0 24px}.mode-switch{display:flex;gap:4px;background:#f1f2f5;padding:4px;border-radius:9px;border:1px solid #e1e3e8}.mode-switch button{font-size:14px;padding:7px 14px}.mode-switch button[aria-pressed=true]{background:#fff;color:#273b86;box-shadow:0 1px 4px #00000012}.reading-options .meta{margin:0}.talk{border-top:1px solid #e1e3e8}.talk h3{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#5c6370}.talk p code,.note code{font:14px Consolas,monospace;background:#f0f1f5;border-radius:4px;padding:2px 4px;color:#303d72}button:disabled{opacity:.4;cursor:default}.code pre{border:1px solid #e5e7ec;background:#f8f9fb}button[aria-selected=true]{background:#eef0fa;color:#304280}.next{background:#304280;color:white}.topics a[aria-current]{background:#eef0fa}h1{letter-spacing:-.025em}.note{border-left:2px solid #c4cadc;background:#f7f8fa;color:#4c5360}.tabs{border-color:#e1e3e8}@media print{.reading-options{display:none}}.present-guide{font-size:13px;color:#596273;display:flex;gap:10px;flex-wrap:wrap;margin:-6px 0 20px;padding:10px 0;border-bottom:1px solid #e1e3e8}.present-guide strong{color:#303d72}.present-guide span{overflow-wrap:anywhere}</style></head><body><header><div class="top"><small>ANÁLISE E OTIMIZAÇÃO DE SISTEMAS · A1</small><nav class="topics" aria-label="Tópicos"><a href="1-trie-autocomplete.html">Trie e autocomplete</a><a href="2-processamento-indice.html">Processamento e índice invertido</a><a href="3-integracao-demonstracao.html" aria-current="page">Integração e demonstração</a></nav></div><h1>Integração e demonstração</h1><p>Como o menu e o site usam o mesmo código</p><p class="meta">Escolha a versão resumida para gravar ou a completa para acompanhar o código passo a passo.</p></header><main><div class="reading-options"><div class="mode-switch" role="group" aria-label="Nível da explicação"><button data-mode-button="resumida" aria-pressed="true">Resumida</button><button data-mode-button="completa" aria-pressed="false">Completa</button></div><p class="meta" id="modeHint" aria-live="polite">Funções e classes explicadas de forma direta.</p></div><div class="tabs" role="tablist" aria-label="Etapas da explicação"><button id="tab0" role="tab" aria-controls="panel0" aria-selected="true" tabindex="0">Parte II</button><button id="tab1" role="tab" aria-controls="panel1" aria-selected="false" tabindex="-1">Servidor Flask</button><button id="tab2" role="tab" aria-controls="panel2" aria-selected="false" tabindex="-1">Web, em resumo</button><button id="tab3" role="tab" aria-controls="panel3" aria-selected="false" tabindex="-1">Demonstração</button></div><section id="panel0" role="tabpanel" aria-labelledby="tab0" tabindex="0"><h2>Organização e estatísticas</h2><div class="present-guide"><strong>Mostre no código</strong><span>parte2_busca.py · SistemaDeBusca.__init__ → inicializar → funções opcao_* → main</span></div><div class="grid"><div class="code"><span class="source">parte2_busca.py · linhas 21–44</span><pre><code>class SistemaDeBusca:
+    &quot;&quot;&quot;Guarda os documentos, o índice, a Trie e as estatísticas exibidas no menu.&quot;&quot;&quot;
+
+    def __init__(self) -&gt; None:
+        self.arquivos: List[str] = []
+        self.indice_invertido: Dict[str, Set[str]] = {}
+        self.vocabulario: Set[str] = set()
+        self.total_palavras: int = 0
+        self.trie: Trie = Trie()
+        self.tempo_construcao_indice: float = 0.0
+        self.tempo_construcao_trie: float = 0.0
+
+    def inicializar(self) -&gt; None:
+        (
+            self.arquivos,
+            self.indice_invertido,
+            self.vocabulario,
+            self.total_palavras,
+            self.tempo_construcao_indice,
+        ) = processar_documentos(PASTA_DOCUMENTOS, CAMINHO_STOPWORDS)
+
+        inicio_trie = time.perf_counter()
+        self.trie = construir_trie_com_vocabulario(self.vocabulario)
+        self.tempo_construcao_trie = time.perf_counter() - inicio_trie</code></pre><span class="source">parte2_busca.py · linhas 61–65</span><pre><code>def opcao_buscar_palavra(sistema: SistemaDeBusca) -&gt; None:
+    palavra = input(&quot;Digite a palavra: &quot;).strip()
+    inicio = time.perf_counter()
+    arquivos = consultar_palavra_exata(sistema.indice_invertido, palavra)
+    duracao = time.perf_counter() - inicio</code></pre><div data-explanation="completa" hidden><h3>Outras funções deste arquivo</h3><span class="source">parte2_busca.py · linhas 61–73</span><pre><code>def opcao_buscar_palavra(sistema: SistemaDeBusca) -&gt; None:
+    palavra = input(&quot;Digite a palavra: &quot;).strip()
+    inicio = time.perf_counter()
+    arquivos = consultar_palavra_exata(sistema.indice_invertido, palavra)
+    duracao = time.perf_counter() - inicio
+
+    if arquivos:
+        print(f&#x27;Encontrada em {len(arquivos)} arquivo(s):&#x27;)
+        for nome in arquivos:
+            print(f&quot;  - {nome}&quot;)
+    else:
+        print(f&#x27;A palavra &quot;{palavra.lower()}&quot; não foi encontrada em nenhum documento.&#x27;)
+    print(f&quot;(tempo da consulta: {duracao * 1000:.4f} ms)&quot;)</code></pre><span class="source">parte2_busca.py · linhas 76–88</span><pre><code>def opcao_buscar_prefixo(sistema: SistemaDeBusca) -&gt; None:
+    prefixo = input(&quot;Digite o prefixo: &quot;).strip()
+    inicio = time.perf_counter()
+    resultado = consultar_por_prefixo(sistema.trie, sistema.indice_invertido, prefixo)
+    duracao = time.perf_counter() - inicio
+
+    if resultado:
+        print(&quot;Palavras encontradas:&quot;)
+        for palavra, arquivos in resultado.items():
+            print(f&quot;  {palavra} -&gt; {&#x27;, &#x27;.join(arquivos)}&quot;)
+    else:
+        print(&quot;Nenhuma palavra encontrada para esse prefixo.&quot;)
+    print(f&quot;(tempo da consulta: {duracao * 1000:.4f} ms)&quot;)</code></pre><span class="source">parte2_busca.py · linhas 91–97</span><pre><code>def opcao_listar_documentos(sistema: SistemaDeBusca) -&gt; None:
+    if not sistema.arquivos:
+        print(&quot;Nenhum documento foi processado.&quot;)
+        return
+    print(&quot;Documentos processados:&quot;)
+    for caminho in sistema.arquivos:
+        print(f&quot;  - {os.path.basename(caminho)}&quot;)</code></pre><span class="source">parte2_busca.py · linhas 100–107</span><pre><code>def opcao_exibir_estatisticas(sistema: SistemaDeBusca) -&gt; None:
+    print(&quot;Estatísticas do sistema:&quot;)
+    print(f&quot;  Quantidade de documentos processados: {len(sistema.arquivos)}&quot;)
+    print(f&quot;  Total de palavras (após tokenização):  {sistema.total_palavras}&quot;)
+    print(f&quot;  Termos distintos (vocabulário):        {len(sistema.vocabulario)}&quot;)
+    print(f&quot;  Palavras armazenadas na Trie:           {len(sistema.trie)}&quot;)
+    print(f&quot;  Tempo de construção da Trie:            {sistema.tempo_construcao_trie * 1000:.4f} ms&quot;)
+    print(f&quot;  Tempo de construção do índice invertido:{sistema.tempo_construcao_indice * 1000:.4f} ms&quot;)</code></pre><span class="source">parte2_busca.py · linhas 47–58</span><pre><code>def exibir_cabecalho(sistema: SistemaDeBusca) -&gt; None:
+    print(&quot;=&quot; * 48)
+    print(&quot;        SISTEMA DE BUSCA EM DOCUMENTOS&quot;)
+    print(&quot;=&quot; * 48)
+    print(f&quot;Documentos processados: {len(sistema.arquivos)}&quot;)
+    print(f&quot;Total de palavras: {sistema.total_palavras}&quot;)
+    print(f&quot;Termos distintos: {len(sistema.vocabulario)}&quot;)
+    print(&quot;1 - Buscar palavra&quot;)
+    print(&quot;2 - Buscar por prefixo&quot;)
+    print(&quot;3 - Listar documentos&quot;)
+    print(&quot;4 - Exibir estatísticas&quot;)
+    print(&quot;5 - Sair&quot;)</code></pre><span class="source">parte2_busca.py · linhas 110–138</span><pre><code>def main() -&gt; None:
+    sistema = SistemaDeBusca()
+    print(&quot;Processando documentos, aguarde...&quot;)
+    try:
+        sistema.inicializar()
+    except (OSError, UnicodeError) as erro:
+        print(f&quot;Erro ao processar os documentos: {erro}&quot;)
+        return
+    print(&quot;Processamento concluído!\n&quot;)
+
+    while True:
+        exibir_cabecalho(sistema)
+        opcao = input(&quot;Escolha uma opção: &quot;).strip()
+        print()
+
+        if opcao == &quot;1&quot;:
+            opcao_buscar_palavra(sistema)
+        elif opcao == &quot;2&quot;:
+            opcao_buscar_prefixo(sistema)
+        elif opcao == &quot;3&quot;:
+            opcao_listar_documentos(sistema)
+        elif opcao == &quot;4&quot;:
+            opcao_exibir_estatisticas(sistema)
+        elif opcao == &quot;5&quot;:
+            print(&quot;Encerrando o programa. Até logo!&quot;)
+            break
+        else:
+            print(&quot;Opção inválida. Tente novamente.&quot;)
+        print()</code></pre></div></div><div class="talk"><h3>Como explicar</h3><div data-explanation="resumida"><p>No arquivo <code>parte2_busca.py</code>, a classe <code>SistemaDeBusca</code> guarda os documentos, o índice invertido, o vocabulário, a Trie e as estatísticas. Seu método <code>__init__</code> inicia esses atributos, e <code>inicializar</code> chama o processamento dos textos e constrói a Trie com o vocabulário retornado.</p><p>A função <code>main</code> cria esse objeto e controla o menu. <code>opcao_buscar_palavra</code> e <code>opcao_buscar_prefixo</code> chamam as consultas e medem sua duração com <code>perf_counter</code>. <code>opcao_listar_documentos</code> mostra os arquivos carregados, e <code>opcao_exibir_estatisticas</code> apresenta as contagens e os tempos. <code>exibir_cabecalho</code> mostra o resumo e as opções.</p><p>Essas funções recebem o mesmo objeto SistemaDeBusca. Assim, o menu pode fazer várias consultas sem processar novamente os documentos a cada opção.</p></div><div data-explanation="completa" hidden><p>A classe <code>SistemaDeBusca</code> reúne os dados necessários à busca nos documentos. Seu método <code>__init__</code> começa com listas, dicionários e conjuntos vazios, uma Trie vazia e contagens e tempos zerados. Criar o objeto ainda não significa que os TXT foram processados.</p><p>O método <code>inicializar</code> chama <code>processar_documentos</code> e distribui os cinco valores retornados entre os atributos do objeto. Essa atribuição é o desempacotamento de uma tupla. Em seguida, chama <code>construir_trie_com_vocabulario</code> e guarda a duração dessa construção separadamente.</p><p>A função <code>opcao_buscar_palavra</code> lê uma palavra, chama <code>consultar_palavra_exata</code> e imprime os arquivos encontrados. A função <code>opcao_buscar_prefixo</code> chama <code>consultar_por_prefixo</code> e imprime cada termo junto de seus documentos. Ambas registram o instante antes e depois da consulta com <code>time.perf_counter</code>; a diferença multiplicada por 1000 é apresentada em milissegundos. A digitação e a impressão ficam fora da medição.</p><p>A função <code>opcao_listar_documentos</code> percorre os caminhos armazenados e mostra os nomes dos TXT. A função <code>opcao_exibir_estatisticas</code> apresenta a quantidade de documentos, o total após tokenização, os termos distintos, as palavras na Trie e os dois tempos de construção. <code>exibir_cabecalho</code> mostra parte dessas contagens e as opções do menu.</p><p>A função <code>main</code> cria o objeto, chama <code>inicializar</code> e trata erros de leitura ou codificação dos arquivos. Depois, mantém o laço do menu e passa o mesmo objeto para a função correspondente à opção escolhida. Essa organização separa os dados do sistema, os algoritmos de busca e a interação pelo terminal.</p></div><div class="note"><strong>Para lembrar</strong><p>Classe principal: SistemaDeBusca. As funções do menu recebem esse objeto e usam seus dados carregados.</p></div></div></div></section><section id="panel1" role="tabpanel" aria-labelledby="tab1" tabindex="0" hidden><h2>A ponte entre a tela e o Python</h2><div class="present-guide"><strong>Mostre no código</strong><span>servidor.py · consultar → inserir_palavra → estatisticas → pagina_inicial</span></div><div class="grid"><div class="code"><span class="source">servidor.py · linhas 14–22</span><pre><code># O Flask entrega os arquivos da pasta web nas mesmas URLs usadas pela tela.
+WEB = Path(__file__).resolve().parent / &quot;web&quot;
+app = Flask(__name__, static_folder=str(WEB), static_url_path=&quot;&quot;)
+app.json.ensure_ascii = False
+
+# Cada parte tem sua própria Trie, carregada uma vez para todas as consultas.
+autocomplete = montar_trie_inicial()
+documentos = SistemaDeBusca()
+documentos.inicializar()</code></pre><span class="source">servidor.py · linhas 51–69</span><pre><code>@app.get(&quot;/api/autocomplete&quot;)
+@app.get(&quot;/api/documentos&quot;)
+def consultar():
+    modo = request.args.get(&quot;modo&quot;, &quot;&quot;)
+    termo = request.args.get(&quot;termo&quot;, &quot;&quot;).strip().lower()
+    if modo not in (&quot;palavra&quot;, &quot;prefixo&quot;) or not termo:
+        return jsonify(erro=&quot;Informe uma palavra ou prefixo para consultar.&quot;), 400
+
+    # Medimos só a busca, antes de montar e enviar a resposta em JSON.
+    inicio = time.perf_counter()
+    if request.path == &quot;/api/autocomplete&quot;:
+        resultado = (autocomplete.buscar(termo) if modo == &quot;palavra&quot;
+                     else autocomplete.buscar_prefixo(termo))
+    else:
+        resultado = (consultar_palavra_exata(documentos.indice_invertido, termo)
+                     if modo == &quot;palavra&quot; else
+                     consultar_por_prefixo(documentos.trie, documentos.indice_invertido, termo))
+    tempo_ms = (time.perf_counter() - inicio) * 1000
+    return jsonify(termo=termo, modo=modo, resultado=resultado, tempo_ms=tempo_ms)</code></pre><span class="source">servidor.py · linhas 72–85</span><pre><code>@app.post(&quot;/api/autocomplete/inserir&quot;)
+def inserir_palavra():
+    # Validamos o pedido antes de cadastrar a palavra na Trie da Parte I.
+    tamanho = request.content_length or 0
+    dados = request.get_json(force=True, silent=True) if 0 &lt; tamanho &lt;= 4096 else None
+    if not isinstance(dados, dict) or not isinstance(dados.get(&quot;palavra&quot;), str):
+        return jsonify(erro=&quot;Digite uma palavra para inserir.&quot;), 400
+    palavra = dados[&quot;palavra&quot;].strip().lower()
+    if not palavra:
+        return jsonify(erro=&quot;Digite uma palavra para inserir.&quot;), 400
+    ja_existia = autocomplete.buscar(palavra)
+    autocomplete.inserir(palavra)
+    return jsonify(palavra=palavra, ja_existia=ja_existia,
+                   autocomplete_total=len(autocomplete))</code></pre><div data-explanation="completa" hidden><h3>Outras funções deste arquivo</h3><span class="source">servidor.py · linhas 32–34</span><pre><code>@app.get(&quot;/&quot;)
+def pagina_inicial():
+    return app.send_static_file(&quot;index.html&quot;)</code></pre><span class="source">servidor.py · linhas 37–48</span><pre><code>@app.get(&quot;/api/state&quot;)
+def estatisticas():
+    # O rodapé recebe as contagens e os tempos das estruturas que estamos usando.
+    return jsonify({
+        &quot;autocomplete_total&quot;: len(autocomplete),
+        &quot;documentos&quot;: [os.path.basename(caminho) for caminho in documentos.arquivos],
+        &quot;total_palavras&quot;: documentos.total_palavras,
+        &quot;termos_distintos&quot;: len(documentos.vocabulario),
+        &quot;palavras_trie&quot;: len(documentos.trie),
+        &quot;tempo_trie_ms&quot;: documentos.tempo_construcao_trie * 1000,
+        &quot;tempo_indice_ms&quot;: documentos.tempo_construcao_indice * 1000,
+    })</code></pre><span class="source">servidor.py · linhas 25–29</span><pre><code>@app.after_request
+def evitar_cache_api(resposta):
+    if request.path.startswith(&quot;/api/&quot;):
+        resposta.headers[&quot;Cache-Control&quot;] = &quot;no-store&quot;
+    return resposta</code></pre></div></div><div class="talk"><h3>Como explicar</h3><div data-explanation="resumida"><p>O <code>servidor.py</code> liga a interface do navegador às funções Python. <code>pagina_inicial</code> entrega o HTML, e <code>estatisticas</code> envia as contagens e os tempos para preencher o rodapé. O Flask associa os endereços, chamados rotas, a essas funções.</p><p>A função <code>consultar</code> recebe o termo e o modo de busca, valida a entrada e chama a operação correspondente no cadastro ou nos documentos. Já <code>inserir_palavra</code> recebe a palavra enviada pelo formulário e a adiciona à Trie do cadastro.</p><p>As respostas são enviadas em JSON, um formato de dados que o JavaScript consegue ler. O servidor usa os mesmos algoritmos dos menus; o Flask recebe os pedidos e entrega as respostas.</p></div><div data-explanation="completa" hidden><p>A aplicação Flask é configurada para servir os arquivos da pasta web. Os decoradores, como <code>@app.get</code>, associam um endereço HTTP a uma função. Por exemplo, <code>pagina_inicial</code> atende a rota / e devolve <code>index.html</code> com <code>send_static_file</code>.</p><p>A função <code>estatisticas</code> atende GET /api/state. Ela lê as contagens e os tempos dos objetos já carregados e usa <code>jsonify</code> para produzir uma resposta JSON. A função <code>evitar_cache_api</code>, registrada com <code>@app.after_request</code>, acrescenta o cabeçalho <code>Cache-Control: no-store</code> às respostas da API, orientando o navegador a não armazená-las em cache.</p><p>A função <code>consultar</code> atende /api/autocomplete e /api/documentos. <code>request.args</code> fornece os parâmetros modo e termo. Depois de normalizar a entrada, a função rejeita um modo inválido ou um termo vazio com status HTTP 400. Para o cadastro, chama <code>buscar</code> ou <code>buscar_prefixo</code>; para os documentos, chama <code>consultar_palavra_exata</code> ou <code>consultar_por_prefixo</code>. O retorno inclui o resultado e a duração da busca, em JSON.</p><p>A função <code>inserir_palavra</code> atende POST /api/autocomplete/inserir. Ela verifica o tamanho do pedido e se o JSON contém uma string não vazia no campo palavra. Depois, consulta se a palavra já existia, chama <code>autocomplete.inserir</code> e retorna a palavra, essa indicação e o total atualizado. Por exemplo, inserir professor novamente não aumenta o total se a palavra já estiver cadastrada.</p><p>O servidor mantém uma Trie para o cadastro e outro objeto SistemaDeBusca para os documentos. Esses objetos são criados e carregados antes do atendimento às consultas. <code>app.run</code> inicia o servidor local. Importar as funções dos arquivos de menu não executa seus menus, porque as chamadas a <code>main</code> estão protegidas pela condição <code>__name__ == &quot;__main__&quot;</code>.</p></div><div class="note"><strong>Para lembrar</strong><p>GET consulta ou solicita dados; POST envia a palavra do formulário. JSON é o formato da resposta. Flask atende HTTP; as funções do projeto executam as buscas.</p></div></div></div></section><section id="panel2" role="tabpanel" aria-labelledby="tab2" tabindex="0" hidden><h2>Estrutura, aparência e comunicação</h2><div class="present-guide"><strong>Mostre no código</strong><span>web/app.js · api → trecho de search que escolhe a rota → loadState</span></div><div class="grid"><div class="code"><span class="source">web/app.js · linhas 14–20</span><pre><code>async function api(url, options) {
+  // Pedimos os dados ao Python e devolvemos o resultado para quem atualiza a tela.
+  const response = await fetch(url, options);
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.erro || &#x27;Não foi possível concluir a operação.&#x27;);
+  return data;
+}</code></pre><span class="source">web/app.js · linhas 196–202</span><pre><code>  // O cadastro tem sua própria rota, pois suas palavras ficam separadas dos documentos.
+  const route = currentView === &#x27;cadastradas&#x27; ? &#x27;/api/autocomplete&#x27; : &#x27;/api/documentos&#x27;;
+  try {
+    const data = await api(`${route}?${new URLSearchParams({ modo: mode, termo: term })}`, { signal: controller.signal });
+    if (controller.signal.aborted) return;
+    if (currentView === &#x27;cadastradas&#x27;) renderWords(data);
+    else renderDocuments(data);</code></pre><div data-explanation="completa" hidden><h3>Outras funções deste arquivo</h3><span class="source">web/app.js · linhas 242–258</span><pre><code>async function loadState() {
+  try {
+    // As contagens e os tempos vêm do servidor, em vez de ficar fixos no HTML.
+    const state = await api(&#x27;/api/state&#x27;);
+    $(&#x27;#statDocs&#x27;).textContent = formatNumber(state.documentos.length);
+    $(&#x27;#statTokens&#x27;).textContent = formatNumber(state.total_palavras);
+    $(&#x27;#statTerms&#x27;).textContent = formatNumber(state.termos_distintos);
+    $(&#x27;#statTrieWords&#x27;).textContent = formatNumber(state.palavras_trie);
+    $(&#x27;#statTrieTime&#x27;).textContent = formatTime(state.tempo_trie_ms);
+    $(&#x27;#statIndexTime&#x27;).textContent = formatTime(state.tempo_indice_ms);
+    updateRegisteredTotal(state.autocomplete_total);
+  } catch (error) {
+    $(&#x27;#stateError&#x27;).hidden = false;
+    $(&#x27;#stateError&#x27;).textContent = &#x27;Não foi possível carregar as estatísticas. Confira o servidor e recarregue a página.&#x27;;
+    $(&#x27;#registeredTotal&#x27;).textContent = &#x27;Total indisponível&#x27;;
+  }
+}</code></pre></div></div><div class="talk"><h3>Como explicar</h3><div data-explanation="resumida"><p>Na pasta web, <code>index.html</code> organiza os elementos da tela e <code>style.css</code> ajusta a aparência. A comunicação fica em <code>app.js</code>: sua função <code>api</code> usa <code>fetch</code> para pedir dados ao servidor e lê a resposta JSON.</p><p>A função <code>search</code> identifica a aba e o termo digitado e escolhe a rota da consulta. Quando a resposta chega, <code>renderWords</code> mostra as palavras cadastradas ou <code>renderDocuments</code> mostra os documentos. <code>loadState</code> busca as estatísticas para preencher o rodapé.</p><p>Por exemplo, ao digitar comput na aba de documentos, o JavaScript envia o pedido ao Python. A pesquisa acontece no servidor, e a tela apenas recebe e apresenta o resultado.</p></div><div data-explanation="completa" hidden><p>O HTML define a estrutura da interface, e o CSS define sua apresentação. O JavaScript controla os eventos, envia os pedidos ao servidor e atualiza os elementos da tela. As funções de pesquisa na Trie e no índice permanecem no Python.</p><p>A função assíncrona <code>api</code> recebe uma URL e opções de requisição. Ela chama <code>fetch</code>, aguarda a resposta com <code>await</code> e usa <code>response.json()</code> para ler os dados. Se <code>response.ok</code> indicar falha, lança um erro; caso contrário, retorna os dados recebidos.</p><p>A função <code>search</code> lê o campo de busca e identifica o modo e a rota da aba atual. Quando o campo está vazio, chama <code>showInitialState</code>, que apresenta a orientação inicial. Para uma consulta válida, envia modo e termo com <code>URLSearchParams</code>. Antes de iniciar uma nova pesquisa, usa <code>AbortController</code> para cancelar a anterior e evitar que uma resposta antiga substitua o resultado atual.</p><p>Quando o pedido termina, <code>renderWords</code> apresenta a resposta do cadastro ou <code>renderDocuments</code> organiza os termos e documentos recebidos. A função <code>loadState</code> chama /api/state e preenche as contagens e os tempos do rodapé. O formulário de inserção envia um pedido POST e atualiza o total após a resposta.</p><p>Na gravação, o essencial é mostrar esse fluxo com um exemplo: o usuário digita comput, <code>search</code> envia a requisição, <code>consultar</code> executa a busca em Python e o JavaScript apresenta o JSON retornado. Não é necessário detalhar cada regra de CSS ou cada função de formatação.</p></div><div class="note"><strong>Para lembrar</strong><p>Fluxo a mostrar: ação do usuário → search/api no JavaScript → consultar no Python → resposta JSON → renderWords/renderDocuments na tela.</p></div></div></div></section><section id="panel3" role="tabpanel" aria-labelledby="tab3" tabindex="0" hidden><h2>O que mostrar durante a gravação</h2><div class="present-guide"><strong>Mostre na tela</strong><span>Aplicação no navegador · Palavras cadastradas → Palavra Exata → Autocomplete / Prefixo → rodapé</span></div><div class="grid"><div class="code"><h3>Sequência para mostrar</h3><ol><li>Em Palavras cadastradas, busque comp por prefixo e computador como palavra exata.</li><li>Use Inserir Palavra para cadastrar computadornovo e confirme que aparece no cadastro.</li><li>Na aba Palavra Exata dos documentos, consulte algoritmos.</li><li>Na aba Autocomplete / Prefixo, consulte comput e mostre sugestões e documentos.</li><li>Consulte zzzzinexistente para mostrar uma busca sem resultado.</li><li>Passe pelo rodapé e pelos tooltips para explicar as contagens e os tempos.</li></ol></div><div class="talk"><h3>Como explicar</h3><div data-explanation="resumida"><p>Na demonstração, a aba Palavras cadastradas apresenta a Trie do cadastro: permite buscar uma palavra completa, listar palavras por prefixo e inserir uma nova palavra. Já as duas abas de documentos mostram a busca exata e a busca por prefixo no vocabulário dos TXT.</p><p>Imagine que professor seja adicionada pelo botão Inserir Palavra. Ela ficará disponível no cadastro enquanto o servidor estiver aberto. Se ele for encerrado e iniciado novamente, o cadastro será carregado do TXT; a palavra só voltará se também estiver nesse arquivo.</p><p>O rodapé mostra os dados calculados pelo programa. Os tempos podem variar entre execuções. Os menus e a web usam os mesmos algoritmos, mas cada programa aberto mantém seus próprios dados na memória.</p></div><div data-explanation="completa" hidden><p>A demonstração pode começar na aba Palavras cadastradas com uma busca por comp e outra por computador. Depois, o botão Inserir Palavra permite cadastrar professor e confirmar que ela aparece na busca exata. Essas operações mostram os três comportamentos da Parte I: inserção, busca exata e busca por prefixo.</p><p>Em seguida, a aba Palavra Exata dos documentos permite consultar algoritmos. A aba Autocomplete / Prefixo permite consultar comput e mostrar os termos encontrados e seus arquivos. A entrada zzzzinexistente serve para apresentar uma consulta sem correspondência.</p><p>No rodapé, as contagens vêm das estruturas que o servidor carregou. Os tempos de construção e de consulta são medidos com perf_counter e podem variar. Eles descrevem aquela execução; a complexidade dos algoritmos deve ser explicada a partir das operações do código.</p><p>Uma palavra adicionada pelo formulário fica na memória do processo do servidor, isto é, na execução atual desse programa. Ela não é gravada automaticamente no TXT. Se o servidor for encerrado, essa inserção se perde; para mantê-la nas próximas execuções, a palavra precisa ser acrescentada a palavras_iniciais.txt.</p><p>O menu de terminal e o servidor são programas executados separadamente. Portanto, inserir uma palavra no menu não altera uma web já aberta, nem o contrário. Da mesma forma, o cadastro de palavras não modifica o vocabulário dos documentos: esse vocabulário depende dos conteúdos dos TXT processados na inicialização.</p></div><div class="note"><strong>Para lembrar</strong><p>Para abrir a aplicação: instale requirements.txt, execute python servidor.py e acesse http://127.0.0.1:8000. Os roteiros HTML abrem diretamente no navegador.</p></div></div></div></section><div class="controls"><button id="previous">← Anterior</button><span id="progress" class="meta"></span><button id="next" class="next">Próxima →</button></div></main><footer>Material de apoio à gravação · Trechos extraídos do projeto em 05/10/2026. As falas são sugestões: use as palavras do grupo.</footer><script>const tabs=[...document.querySelectorAll('[role=tab]')];const panels=[...document.querySelectorAll('[role=tabpanel]')];let index=0;function select(i,focus=false){index=i;tabs.forEach((t,n)=>{t.setAttribute('aria-selected',n===i);t.tabIndex=n===i?0:-1;panels[n].hidden=n!==i});if(focus)tabs[i].focus();document.querySelector('#progress').textContent=`Etapa ${i+1} de ${tabs.length}`;document.querySelector('#previous').disabled=i===0;document.querySelector('#next').disabled=i===tabs.length-1;}tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(i));t.addEventListener('keydown',e=>{let n;if(e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;if(e.key==='Home')n=0;if(e.key==='End')n=tabs.length-1;if(n!==undefined){e.preventDefault();select(n,true)}})});document.querySelector('#previous').onclick=()=>select(Math.max(0,index-1),true);document.querySelector('#next').onclick=()=>select(Math.min(tabs.length-1,index+1),true);select(0);const modeButtons=[...document.querySelectorAll('[data-mode-button]')];function setMode(mode){modeButtons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.modeButton===mode));document.querySelectorAll('[data-explanation]').forEach(p=>p.hidden=p.dataset.explanation!==mode);document.querySelector('#modeHint').textContent=mode==='resumida'?'Funções e classes explicadas de forma direta.':'Mais detalhes sobre entradas, operações e retornos.';try{sessionStorage.setItem('roteiroModo',mode)}catch(e){}}modeButtons.forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.modeButton)));let savedMode='resumida';try{savedMode=sessionStorage.getItem('roteiroModo')||savedMode}catch(e){}setMode(savedMode==='completa'?'completa':'resumida');</script></body></html>

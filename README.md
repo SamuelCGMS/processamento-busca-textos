@@ -134,3 +134,12 @@ a complexidade dos algoritmos.
 
 Reinicie o servidor para carregar alterações nos arquivos. As palavras
 inseridas pelo menu ou pela web ficam apenas na sessão em que foram cadastradas.
+
+## Roteiros para apresentação
+
+Os HTMLs da pasta `apresentacao/` abrem diretamente no navegador, sem servidor.
+Cada roteiro tem abas e explicações resumidas ou completas dos trechos de código.
+
+- [Trie e autocomplete](apresentacao/1-trie-autocomplete.html)
+- [Processamento e índice invertido](apresentacao/2-processamento-indice.html)
+- [Integração e demonstração](apresentacao/3-integracao-demonstracao.html)
